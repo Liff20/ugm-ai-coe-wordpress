@@ -116,3 +116,23 @@ function ugm_subpath_disable_canonical( $redirect_url, $requested_url ) {
 	return $redirect_url;
 }
 add_filter( 'redirect_canonical', 'ugm_subpath_disable_canonical', 10, 2 );
+
+/**
+ * The reverse proxy strips /ugmai before PHP sees the request. WordPress then
+ * builds auth_redirect URLs without the prefix, which can send a successful
+ * login to the site root. Restore the prefix for admin/login requests only.
+ */
+function ugm_subpath_request_uri() {
+	if ( empty( $_SERVER['HTTP_X_FORWARDED_PREFIX'] ) || empty( $_SERVER['REQUEST_URI'] ) ) {
+		return;
+	}
+	$prefix = '/' . trim( sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_FORWARDED_PREFIX'] ) ), '/' );
+	$uri    = wp_unslash( $_SERVER['REQUEST_URI'] );
+	if ( 0 === strpos( $uri, $prefix ) ) {
+		return;
+	}
+	if ( preg_match( '#^/(wp-admin|wp-login\.php)#', $uri ) ) {
+		$_SERVER['REQUEST_URI'] = $prefix . $uri;
+	}
+}
+ugm_subpath_request_uri();
