@@ -247,7 +247,15 @@
       line.setAttribute("x2", target.getAttribute("data-x"));
       line.setAttribute("y2", target.getAttribute("data-y"));
       line.setAttribute("vector-effect", "non-scaling-stroke");
+      line.setAttribute("pathLength", "1");
       svg.appendChild(line);
+
+      var dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      dot.setAttribute("cx", String((x1 + Number(target.getAttribute("data-x"))) / 2));
+      dot.setAttribute("cy", String((y1 + Number(target.getAttribute("data-y"))) / 2));
+      dot.setAttribute("r", "0.55");
+      dot.setAttribute("class", "expertise-link-dot");
+      svg.appendChild(dot);
     });
   }
 
@@ -303,4 +311,41 @@
   });
 
   select(nodes[0].getAttribute("data-slug"), false);
+})();
+
+(function () {
+  "use strict";
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var sections = document.querySelectorAll(
+    ".home-section, .home-news, .home-cta-wrap, .education-section, .centers-section, .about-section, .expertise-hero, .expertise-explorer, .expertise-index, .expertise-cta, .news-hero, .news-index, .article-head, .article-body, .article-tags, .article-related"
+  );
+  if (!sections.length) return;
+
+  document.documentElement.classList.add("ugm-reveal-ready");
+  sections.forEach(function (section) {
+    section.classList.add("ugm-reveal");
+  });
+
+  if (!("IntersectionObserver" in window)) {
+    sections.forEach(function (section) {
+      section.classList.add("is-visible");
+    });
+    return;
+  }
+
+  var observer = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.1, rootMargin: "0px 0px -6% 0px" }
+  );
+
+  sections.forEach(function (section) {
+    observer.observe(section);
+  });
 })();

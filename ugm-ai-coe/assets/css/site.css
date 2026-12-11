@@ -4359,3 +4359,97 @@ h3 {
     animation: none;
   }
 }
+
+/* Scroll reveal: only active after site.js adds the ready class. */
+html.ugm-reveal-ready .ugm-reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 800ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+html.ugm-reveal-ready .ugm-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.ugm-reveal-ready .ugm-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Technology-map behaviour from smart-agri: active node glows, unrelated
+   nodes recede, and connection lines draw in from the active node. */
+.expertise-node-dot {
+  position: relative;
+  transition:
+    opacity 260ms var(--ease),
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+.expertise-node:not(.is-active):not(.is-connected) .expertise-node-dot {
+  opacity: 0.52;
+  border-color: var(--border);
+  color: var(--ink-300);
+}
+
+.expertise-node:not(.is-active):not(.is-connected) .expertise-node-label {
+  opacity: 0.5;
+}
+
+.expertise-node:hover .expertise-node-dot,
+.expertise-node:focus-visible .expertise-node-dot {
+  opacity: 1;
+}
+
+.expertise-node.is-active .expertise-node-dot::before {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border: 1px solid rgb(20 145 155 / 0.55);
+  border-radius: 50%;
+  animation: expertise-pulse 2.6s var(--ease) infinite;
+  pointer-events: none;
+}
+
+.expertise-links line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: expertise-draw 520ms var(--ease) forwards;
+}
+
+.expertise-link-dot {
+  fill: var(--ugm-blue);
+  opacity: 0.9;
+}
+
+@keyframes expertise-pulse {
+  0% { transform: scale(0.82); opacity: 0.65; }
+  75%, 100% { transform: scale(1.65); opacity: 0; }
+}
+
+@keyframes expertise-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .expertise-node.is-active .expertise-node-dot::before,
+  .expertise-links line {
+    animation: none;
+  }
+}
+
+/* Slightly stronger connectors, closer to the smart-agri map. */
+.expertise-links {
+  opacity: 0.55;
+  stroke-width: 1.35;
+}
