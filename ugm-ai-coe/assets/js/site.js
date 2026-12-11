@@ -146,3 +146,94 @@
     });
   }
 })();
+
+(function () {
+  "use strict";
+
+  var explorer = document.querySelector("[data-expertise-explorer]");
+  if (!explorer) return;
+
+  var nodes = Array.prototype.slice.call(explorer.querySelectorAll("[data-expertise-node]"));
+  var panels = Array.prototype.slice.call(explorer.querySelectorAll("[data-expertise-panel]"));
+  var caption = explorer.querySelector("[data-expertise-caption]");
+  var map = explorer.querySelector("[data-expertise-map]");
+  var svg = explorer.querySelector("[data-expertise-links]");
+  if (!nodes.length || !panels.length) return;
+
+  var bySlug = {};
+  nodes.forEach(function (node) {
+    bySlug[node.getAttribute("data-slug")] = node;
+  });
+
+  function drawLines(active) {
+    if (!svg || !active) return;
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var x1 = Number(active.getAttribute("data-x"));
+    var y1 = Number(active.getAttribute("data-y"));
+    var connections = (active.getAttribute("data-connections") || "").split(",").filter(Boolean);
+    connections.forEach(function (slug) {
+      var target = bySlug[slug];
+      if (!target) return;
+      var line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      line.setAttribute("x1", x1);
+      line.setAttribute("y1", y1);
+      line.setAttribute("x2", target.getAttribute("data-x"));
+      line.setAttribute("y2", target.getAttribute("data-y"));
+      line.setAttribute("vector-effect", "non-scaling-stroke");
+      svg.appendChild(line);
+    });
+  }
+
+  function select(slug, shouldScroll) {
+    var active = bySlug[slug];
+    if (!active) return;
+    var connections = (active.getAttribute("data-connections") || "").split(",").filter(Boolean);
+
+    nodes.forEach(function (node) {
+      var isActive = node === active;
+      var isConnected = connections.indexOf(node.getAttribute("data-slug")) !== -1;
+      node.classList.toggle("is-active", isActive);
+      node.classList.toggle("is-connected", isConnected && !isActive);
+      node.setAttribute("aria-pressed", String(isActive));
+    });
+
+    panels.forEach(function (panel) {
+      var isActive = panel.getAttribute("data-expertise-panel") === slug;
+      panel.hidden = !isActive;
+    });
+
+    if (caption) caption.textContent = active.getAttribute("data-name");
+    drawLines(active);
+    if (shouldScroll && map) {
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      map.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    }
+  }
+
+  nodes.forEach(function (node) {
+    var slug = node.getAttribute("data-slug");
+    node.addEventListener("click", function () {
+      select(slug, false);
+    });
+    node.addEventListener("focus", function () {
+      select(slug, false);
+    });
+    node.addEventListener("mouseenter", function () {
+      select(slug, false);
+    });
+  });
+
+  explorer.querySelectorAll("[data-expertise-target]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      select(button.getAttribute("data-expertise-target"), true);
+    });
+  });
+
+  document.querySelectorAll("[data-expertise-open]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      select(button.getAttribute("data-expertise-open"), true);
+    });
+  });
+
+  select(nodes[0].getAttribute("data-slug"), false);
+})();

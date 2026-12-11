@@ -106,7 +106,7 @@ function ugm_process_steps() {
 }
 
 function ugm_expertise_areas() {
-	return array(
+	$areas = array(
 		array( 'slug' => 'machine-learning', 'name' => 'Machine learning & deep learning', 'ring' => 'method', 'summary' => 'Models that learn from data: prediction, classification, and pattern finding, from faculty datasets to deep networks.', 'apps' => array( 'Prediction', 'Classification', 'Signal analysis' ) ),
 		array( 'slug' => 'computer-vision', 'name' => 'Computer vision', 'ring' => 'method', 'summary' => 'Image and video models for detection, counting, and grading, used in drone surveys, robotics, and quality inspection.', 'apps' => array( 'Crop health mapping', 'Product grading', 'Drone survey' ) ),
 		array( 'slug' => 'data-science', 'name' => 'Data science & big data', 'ring' => 'method', 'summary' => 'Statistical analysis, pipelines, and visualisation for academic, financial, and health data.', 'apps' => array( 'Academic analytics', 'Financial analysis', 'Health data' ) ),
@@ -120,6 +120,114 @@ function ugm_expertise_areas() {
 		array( 'slug' => 'ai4energy', 'name' => 'AI4Energy', 'ring' => 'domain', 'summary' => 'AI for coal, oil, gas, and energy systems, with the Faculty of Engineering and the Faculty of Mathematics and Natural Sciences.', 'apps' => array( 'Resource analysis', 'Demand forecasting', 'Process monitoring' ) ),
 		array( 'slug' => 'ai4policy-ethics-law', 'name' => 'AI4Policy, ethics & law', 'ring' => 'domain', 'summary' => "Governance, ethics, and regulation for AI, with the Center for AI Ethics and UGM's regulation and policy work.", 'apps' => array( 'Ethics review', 'Policy drafting', 'Public consultation' ) ),
 	);
+
+	$meta = array(
+		'machine-learning' => array(
+			'covers' => array( 'Supervised and unsupervised learning', 'Deep networks for images, signals, and text', 'Evaluation with domain experts' ),
+			'connected' => array( 'computer-vision', 'data-science', 'generative-ai' ),
+			'related' => array(
+				array( 'label' => 'Deep Learning Research Center, FMIPA', 'href' => 'https://dlrc.dcseugm.id/', 'external' => true ),
+				array( 'label' => 'AI Talent Factory', 'href' => '/programs/aitf' ),
+			),
+		),
+		'computer-vision' => array(
+			'covers' => array( 'Object detection and segmentation', 'Image classification and grading', 'Models trained on local field imagery' ),
+			'connected' => array( 'machine-learning', 'robotics', 'ai4smartagriculture' ),
+			'related' => array(
+				array( 'label' => 'Smart Agriculture Research Center', 'href' => 'https://www.smart-agri.id/', 'external' => true ),
+				array( 'label' => 'AI Center, Faculty of Engineering', 'href' => 'https://aicenter.ft.ugm.ac.id/', 'external' => true ),
+			),
+		),
+		'data-science' => array(
+			'covers' => array( 'Data cleaning and integration', 'Statistical modelling', 'Dashboards and visualisation' ),
+			'connected' => array( 'machine-learning', 'ai4health', 'ai4energy' ),
+			'related' => array(
+				array( 'label' => 'Research at the centre', 'href' => '/research' ),
+				array( 'label' => 'Education programmes', 'href' => '/academics' ),
+			),
+		),
+		'geospatial-ai' => array(
+			'covers' => array( 'Spatial data and remote sensing', 'GeoAI and GeoBigData methods', 'Maps for planning and response' ),
+			'connected' => array( 'computer-vision', 'data-science', 'ai4disaster' ),
+			'related' => array(
+				array( 'label' => 'GeoAI and GeoBigData Research Group', 'href' => 'https://geoai.geo.ugm.ac.id/', 'external' => true ),
+				array( 'label' => 'Research at the centre', 'href' => '/research' ),
+			),
+		),
+		'generative-ai' => array(
+			'covers' => array( 'Retrieval over institutional documents', 'Fine-tuning for domain tasks', 'Evaluation and guardrails' ),
+			'connected' => array( 'data-science', 'machine-learning', 'ai4policy-ethics-law' ),
+			'related' => array(
+				array( 'label' => 'AI Talent Factory', 'href' => '/programs/aitf' ),
+				array( 'label' => 'Collaboration', 'href' => '/academics' ),
+			),
+		),
+		'robotics' => array(
+			'covers' => array( 'Robotic manipulation and control', 'Sensor integration', 'Embedded and edge computing' ),
+			'connected' => array( 'computer-vision', 'machine-learning', 'ai4smartagriculture' ),
+			'related' => array(
+				array( 'label' => 'AI Center, Faculty of Engineering', 'href' => 'https://aicenter.ft.ugm.ac.id/', 'external' => true ),
+				array( 'label' => 'Smart Agriculture Research Center', 'href' => 'https://www.smart-agri.id/', 'external' => true ),
+			),
+		),
+		'ai4disaster' => array(
+			'covers' => array( 'Hazard and exposure mapping', 'Damage assessment from imagery', 'Response and logistics planning' ),
+			'connected' => array( 'computer-vision', 'geospatial-ai', 'data-science' ),
+			'related' => array(
+				array( 'label' => 'Tech4Disaster programme', 'href' => '/programs/tech4disaster' ),
+				array( 'label' => 'AI4Disaster research', 'href' => '/research' ),
+			),
+		),
+		'ai4health' => array(
+			'covers' => array( 'Clinical and health data', 'Public-health surveillance', 'Service planning' ),
+			'connected' => array( 'data-science', 'computer-vision', 'ai4policy-ethics-law' ),
+			'related' => array(
+				array( 'label' => 'AI4Health research', 'href' => '/research' ),
+				array( 'label' => 'Education programmes', 'href' => '/academics' ),
+			),
+		),
+		'ai4smartagriculture' => array(
+			'covers' => array( 'Field and climate sensing', 'Drone and multispectral imagery', 'Irrigation and harvest decisions' ),
+			'connected' => array( 'computer-vision', 'robotics', 'geospatial-ai' ),
+			'related' => array(
+				array( 'label' => 'Smart Agriculture Research Center', 'href' => 'https://www.smart-agri.id/', 'external' => true ),
+				array( 'label' => 'AI4SmartAgriculture research', 'href' => '/research' ),
+			),
+		),
+		'ai4humanity' => array(
+			'covers' => array( 'Learning and assessment tools', 'Cultural heritage work', 'Social and psychological impact' ),
+			'connected' => array( 'generative-ai', 'ai4policy-ethics-law', 'data-science' ),
+			'related' => array(
+				array( 'label' => 'Center for AI Ethics, Faculty of Philosophy', 'href' => 'https://filsafat.ugm.ac.id/', 'external' => true ),
+				array( 'label' => 'AI4Humanity research', 'href' => '/research' ),
+			),
+		),
+		'ai4energy' => array(
+			'covers' => array( 'Subsurface and reservoir data', 'Energy demand modelling', 'Industrial process monitoring' ),
+			'connected' => array( 'data-science', 'machine-learning', 'geospatial-ai' ),
+			'related' => array(
+				array( 'label' => 'AI4Energy research', 'href' => '/research' ),
+				array( 'label' => 'AI Center, Faculty of Engineering', 'href' => 'https://aicenter.ft.ugm.ac.id/', 'external' => true ),
+			),
+		),
+		'ai4policy-ethics-law' => array(
+			'covers' => array( 'Ethics review and guidelines', 'Regulation and policy analysis', 'Deliberative forums' ),
+			'connected' => array( 'generative-ai', 'ai4humanity', 'ai4health' ),
+			'related' => array(
+				array( 'label' => 'Regulation and policy', 'href' => '/regulation' ),
+				array( 'label' => 'Center for AI Ethics, Faculty of Philosophy', 'href' => 'https://filsafat.ugm.ac.id/', 'external' => true ),
+			),
+		),
+	);
+
+	foreach ( $areas as &$area ) {
+		if ( isset( $meta[ $area['slug'] ] ) ) {
+			$area = array_merge( $area, $meta[ $area['slug'] ] );
+		}
+	}
+	unset( $area );
+
+	return $areas;
 }
 
 function ugm_education_featured() {

@@ -4271,3 +4271,12 @@ h3 {
     top: 46px;
   }
 }
+
+/* The explorer keeps all panels in the DOM so JS can switch without re-render. */
+.expertise-details {
+  min-width: 0;
+}
+
+.expertise-detail[hidden] {
+  display: none !important;
+}
