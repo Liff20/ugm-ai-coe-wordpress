@@ -54,77 +54,134 @@
     });
   });
 
-  // Quiet interactive field behind the hero.
+  // Interactive dot field behind the hero. The canvas itself ignores pointer
+  // events, so listen on window and translate coordinates into canvas space.
   var canvas = document.querySelector(".hero-field");
-  if (canvas && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (canvas) {
     var ctx = canvas.getContext("2d");
-    var points = [];
-    var pointer = { x: -9999, y: -9999 };
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var pointer = { x: -9999, y: -9999, active: false };
+    var width = 0;
+    var height = 0;
+    var dpr = 1;
+    var dots = [];
     var frame = 0;
 
-    function resize() {
-      var ratio = window.devicePixelRatio || 1;
-      var rect = canvas.getBoundingClientRect();
-      canvas.width = Math.max(1, Math.floor(rect.width * ratio));
-      canvas.height = Math.max(1, Math.floor(rect.height * ratio));
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      points = [];
-      var count = Math.min(90, Math.max(36, Math.floor(rect.width / 18)));
-      for (var i = 0; i < count; i++) {
-        points.push({
-          x: Math.random() * rect.width,
-          y: Math.random() * rect.height,
-          r: Math.random() * 1.6 + 0.5,
-        });
+    function buildDots() {
+      var gap = width < 620 ? 32 : 44;
+      dots = [];
+      for (var y = gap / 2; y < height; y += gap) {
+        for (var x = gap / 2; x < width; x += gap) {
+          dots.push({
+            x: x + (Math.random() - 0.5) * gap * 0.5,
+            y: y + (Math.random() - 0.5) * gap * 0.5,
+            phase: Math.random() * Math.PI * 2,
+            size: 0.7 + Math.random() * 0.8,
+          });
+        }
       }
     }
 
-    function draw() {
+    function resize() {
       var rect = canvas.getBoundingClientRect();
-      ctx.clearRect(0, 0, rect.width, rect.height);
-      points.forEach(function (point, index) {
-        var dx = point.x - pointer.x;
-        var dy = point.y - pointer.y;
-        var distance = Math.sqrt(dx * dx + dy * dy);
-        var glow = Math.max(0, 1 - distance / 180);
-        ctx.beginPath();
-        ctx.fillStyle = "rgba(254, 205, 40, " + (0.22 + glow * 0.65) + ")";
-        ctx.arc(point.x, point.y, point.r + glow * 1.3, 0, Math.PI * 2);
-        ctx.fill();
-
-        points.slice(index + 1).forEach(function (other) {
-          var ox = point.x - other.x;
-          var oy = point.y - other.y;
-          var span = Math.sqrt(ox * ox + oy * oy);
-          if (span < 130) {
-            ctx.beginPath();
-            ctx.strokeStyle = "rgba(255, 255, 255, " + (0.04 + glow * 0.08) + ")";
-            ctx.lineWidth = 0.6;
-            ctx.moveTo(point.x, point.y);
-            ctx.lineTo(other.x, other.y);
-            ctx.stroke();
-          }
-        });
-      });
-      frame = window.requestAnimationFrame(draw);
+      width = rect.width;
+      height = rect.height;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      buildDots();
+      if (reduceMotion) draw(0);
     }
 
-    canvas.addEventListener("pointermove", function (event) {
+    function onPointerMove(event) {
       var rect = canvas.getBoundingClientRect();
       pointer.x = event.clientX - rect.left;
       pointer.y = event.clientY - rect.top;
-    });
-    canvas.addEventListener("pointerleave", function () {
-      pointer.x = -9999;
-      pointer.y = -9999;
-    });
-    window.addEventListener("resize", resize);
+      pointer.active =
+        pointer.x >= 0 && pointer.y >= 0 && pointer.x <= width && pointer.y <= height;
+    }
+
+    function onPointerLeave() {
+      pointer.active = false;
+    }
+
+    function draw(now) {
+      ctx.clearRect(0, 0, width, height);
+      var time = now * 0.00022;
+      var radius = Math.min(230, Math.max(150, width * 0.17));
+      var active = [];
+
+      for (var i = 0; i < dots.length; i += 1) {
+        var dot = dots[i];
+        var dx = dot.x - pointer.x;
+        var dy = dot.y - pointer.y;
+        var distance = Math.sqrt(dx * dx + dy * dy);
+        var influence = 0;
+
+        if (pointer.active && distance < radius) {
+          influence = Math.pow(1 - distance / radius, 1.35);
+        }
+
+        var drift = reduceMotion ? 0 : Math.sin(time + dot.phase) * 1.1;
+        var push = influence * 7;
+        var x = dot.x + (distance ? (dx / distance) * push : 0);
+        var y = dot.y + drift + (distance ? (dy / distance) * push : 0);
+
+        if (influence > 0.04) {
+          active.push({ x: x, y: y, influence: influence, size: dot.size });
+        }
+
+        var alpha = 0.14 + influence * 0.74;
+        var size = dot.size + influence * 1.9;
+        ctx.beginPath();
+        ctx.fillStyle =
+          influence > 0.06
+            ? "rgba(254, 205, 40, " + alpha + ")"
+            : "rgba(255, 255, 255, " + alpha * 0.85 + ")";
+        ctx.arc(x, y, size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (var a = 0; a < active.length; a += 1) {
+        for (var b = a + 1; b < active.length; b += 1) {
+          var pointA = active[a];
+          var pointB = active[b];
+          var ox = pointA.x - pointB.x;
+          var oy = pointA.y - pointB.y;
+          var span = Math.sqrt(ox * ox + oy * oy);
+          if (span > 118) continue;
+          var lineAlpha =
+            Math.min(pointA.influence, pointB.influence) * 0.5 * (1 - span / 118);
+          ctx.strokeStyle = "rgba(254, 205, 40, " + lineAlpha + ")";
+          ctx.lineWidth = 0.7;
+          ctx.beginPath();
+          ctx.moveTo(pointA.x, pointA.y);
+          ctx.lineTo(pointB.x, pointB.y);
+          ctx.stroke();
+        }
+      }
+
+      if (!reduceMotion) {
+        frame = window.requestAnimationFrame(draw);
+      }
+    }
+
     resize();
-    draw();
+
+    if (window.ResizeObserver) {
+      new ResizeObserver(resize).observe(canvas);
+    } else {
+      window.addEventListener("resize", resize);
+    }
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    document.addEventListener("pointerleave", onPointerLeave);
+    frame = window.requestAnimationFrame(draw);
+
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) {
         window.cancelAnimationFrame(frame);
-      } else {
+      } else if (!reduceMotion) {
         frame = window.requestAnimationFrame(draw);
       }
     });
