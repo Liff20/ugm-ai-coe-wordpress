@@ -474,7 +474,7 @@
 
   .hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
     gap: clamp(1.75rem, 1rem + 3vw, 4rem);
     align-items: center;
   }
@@ -878,7 +878,7 @@
 
   .expertise-explorer-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
     gap: clamp(1.25rem, 0.8rem + 1.8vw, 2.25rem);
     align-items: stretch;
   }
@@ -896,7 +896,7 @@
   .expertise-map {
     position: relative;
     width: 100%;
-    max-width: 600px;
+    max-width: 680px;
     aspect-ratio: 1;
     margin: auto;
   }
@@ -909,12 +909,12 @@
   }
 
   .expertise-ring-outer {
-    inset: 11%;
+    inset: 10%;
     animation: expertise-spin 160s linear infinite;
   }
 
   .expertise-ring-inner {
-    inset: 27%;
+    inset: 31%;
     animation: expertise-spin 110s linear infinite reverse;
   }
 
@@ -4452,4 +4452,32 @@ html.ugm-reveal-ready .ugm-reveal.is-visible {
 .expertise-links {
   opacity: 0.55;
   stroke-width: 1.35;
+}
+
+/* More air between the two rings, and a stronger active-node glow. */
+.expertise-ring-outer {
+  border-color: rgb(2 77 113 / 0.22);
+}
+
+.expertise-ring-inner {
+  border-color: rgb(2 77 113 / 0.32);
+}
+
+.expertise-node.is-active .expertise-node-dot {
+  transform: scale(1.12);
+  box-shadow:
+    0 0 0 10px rgb(20 145 155 / 0.12),
+    0 0 34px rgb(20 145 155 / 0.26),
+    0 12px 28px rgb(1 58 85 / 0.32);
+}
+
+.expertise-node.is-active .expertise-node-dot::before {
+  inset: -11px;
+  border-width: 2px;
+  border-color: rgb(20 145 155 / 0.65);
+  animation-duration: 3s;
+}
+
+.expertise-links line {
+  animation-duration: 700ms;
 }

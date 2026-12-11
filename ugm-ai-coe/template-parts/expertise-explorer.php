@@ -16,15 +16,15 @@ $points = array();
 foreach ( $domains as $index => $area ) {
 	$angle = deg2rad( -90 + ( $index * 360 ) / max( 1, count( $domains ) ) );
 	$points[ $area['slug'] ] = array(
-		'x' => 50 + 39 * cos( $angle ),
-		'y' => 50 + 39 * sin( $angle ),
+		'x' => 50 + 40 * cos( $angle ),
+		'y' => 50 + 40 * sin( $angle ),
 	);
 }
 foreach ( $methods as $index => $area ) {
 	$angle = deg2rad( -60 + ( $index * 360 ) / max( 1, count( $methods ) ) );
 	$points[ $area['slug'] ] = array(
-		'x' => 50 + 23 * cos( $angle ),
-		'y' => 50 + 23 * sin( $angle ),
+		'x' => 50 + 19 * cos( $angle ),
+		'y' => 50 + 19 * sin( $angle ),
 	);
 }
 
