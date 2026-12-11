@@ -115,7 +115,20 @@ location /ugmai/ {
 lalu set `WP_URL=https://dts-lab.web.id/ugmai` dan recreate WordPress. Ini hanya
 bisa dilakukan kalau kamu punya akses konfigurasi server `dts-lab`.
 
-## 4. Mengedit theme
+## 4. Subpath `/ugmai`
+
+Kalau `dts-lab.web.id` tetap dipakai dan kamu punya akses Nginx di server itu,
+pasang `deploy/nginx-subpath.conf`, lalu set:
+
+```dotenv
+WP_URL=https://dts-lab.web.id/ugmai
+```
+
+dan recreate WordPress. Panduan lengkap ada di `deploy/README-subpath.md`.
+Ini tidak bisa dilakukan hanya lewat admin WordPress atau DNS Cloudflare —
+harus ada reverse proxy di origin `dts-lab.web.id`.
+
+## 5. Mengedit theme
 
 Theme di-mount read-only dari `./ugm-ai-coe` ke
 `/var/www/html/wp-content/themes/ugm-ai-coe`. Edit file PHP/CSS di folder itu,
@@ -124,7 +137,7 @@ lalu refresh browser. Tidak perlu rebuild image.
 Kalau mengubah `style.css` atau file PHP, WordPress langsung membaca perubahan.
 Untuk production, jangan pakai bind mount; pakai image hasil build.
 
-## 5. Perintah harian
+## 6. Perintah harian
 
 ```bash
 docker compose ps                 # status
@@ -142,7 +155,7 @@ docker compose run --rm cli wp option get siteurl --allow-root
 docker compose run --rm cli wp post list --allow-root
 ```
 
-## 6. Build image production
+## 7. Build image production
 
 ```bash
 docker build -t ugm-ai-coe-wp:1.0.0 .
@@ -166,7 +179,7 @@ docker run -d --name ugm-wp \
 Praktisnya, gunakan compose production dengan image hasil build dan tanpa bind
 mount theme. Pastikan `WP_HOME`/`WP_SITEURL` memakai URL publik HTTPS.
 
-## 7. Catatan produksi
+## 8. Catatan produksi
 
 - Jangan commit `.env`; file itu sudah masuk `.gitignore`.
 - Ganti `WP_ADMIN_PASSWORD` sebelum deploy.
@@ -176,7 +189,7 @@ mount theme. Pastikan `WP_HOME`/`WP_SITEURL` memakai URL publik HTTPS.
 - Container ini tidak menyediakan HTTPS. Terminasi TLS di reverse proxy
   (Nginx, Caddy, atau Cloudflare Tunnel).
 
-## 8. Yang sudah diuji
+## 9. Yang sudah diuji
 
 - `docker compose config` valid.
 - `docker compose up -d` dari volume kosong: MariaDB healthy, WordPress 200,

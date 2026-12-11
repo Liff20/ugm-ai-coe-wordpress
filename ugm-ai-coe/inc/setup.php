@@ -85,3 +85,20 @@ function ugm_skip_link() {
 	echo '<a class="skip-link" href="#main">' . esc_html__( 'Skip to content', 'ugm-ai-coe' ) . '</a>';
 }
 add_action( 'wp_body_open', 'ugm_skip_link' );
+
+/**
+ * When WordPress is served from a subpath through a reverse proxy, the
+ * wp-login redirect_to URL is built from the stripped upstream path. Send
+ * logged-in users back to the WordPress admin under the configured subpath.
+ */
+function ugm_subpath_login_redirect( $redirect_to, $requested, $user ) {
+	if ( is_wp_error( $user ) ) {
+		return $redirect_to;
+	}
+	$path = wp_parse_url( home_url( '/' ), PHP_URL_PATH );
+	if ( $path && '/' !== $path ) {
+		return home_url( '/wp-admin/' );
+	}
+	return $redirect_to;
+}
+add_filter( 'login_redirect', 'ugm_subpath_login_redirect', 10, 3 );
