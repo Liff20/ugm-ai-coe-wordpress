@@ -24,6 +24,14 @@ cd ugm-ai-coe-wordpress-main
 
 Buka `http://<ip-server>:8088`. WordPress admin: `/wp-admin/`.
 
+## Impor berita
+
+```bash
+docker compose run --rm --entrypoint wp cli eval-file /migration/import-content.php
+```
+
+54 berita + gambar utama + tag + halaman About. Detail: `migration/README.md`.
+
 ## Isi repo
 
 - `ugm-ai-coe/` — theme WordPress (front page, news, academics, research)

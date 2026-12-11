@@ -53,7 +53,19 @@ docker compose logs -f cli
 
 `cli` selesai dengan exit 0 adalah normal; dia container sekali jalan.
 
-## 2. Mengedit theme
+## 2. Impor berita dan gambar
+
+Setelah WordPress jalan, impor 54 berita dari arsip lokal:
+
+```bash
+docker compose run --rm --entrypoint wp cli eval-file /migration/import-content.php
+```
+
+Importer membuat post, kategori, tag SDGs/AI domain/Technology, mengunduh
+gambar utama dan gambar inline dari `ai.ugm.ac.id`, serta mengisi halaman
+About. Detail ada di `migration/README.md`.
+
+## 3. Mengedit theme
 
 Theme di-mount read-only dari `./ugm-ai-coe` ke
 `/var/www/html/wp-content/themes/ugm-ai-coe`. Edit file PHP/CSS di folder itu,
@@ -62,7 +74,7 @@ lalu refresh browser. Tidak perlu rebuild image.
 Kalau mengubah `style.css` atau file PHP, WordPress langsung membaca perubahan.
 Untuk production, jangan pakai bind mount; pakai image hasil build.
 
-## 3. Perintah harian
+## 4. Perintah harian
 
 ```bash
 docker compose ps                 # status
@@ -80,7 +92,7 @@ docker compose run --rm cli wp option get siteurl --allow-root
 docker compose run --rm cli wp post list --allow-root
 ```
 
-## 4. Build image production
+## 5. Build image production
 
 ```bash
 docker build -t ugm-ai-coe-wp:1.0.0 .
@@ -104,7 +116,7 @@ docker run -d --name ugm-wp \
 Praktisnya, gunakan compose production dengan image hasil build dan tanpa bind
 mount theme. Pastikan `WP_HOME`/`WP_SITEURL` memakai URL publik HTTPS.
 
-## 5. Catatan produksi
+## 6. Catatan produksi
 
 - Jangan commit `.env`; file itu sudah masuk `.gitignore`.
 - Ganti `WP_ADMIN_PASSWORD` sebelum deploy.
@@ -114,7 +126,7 @@ mount theme. Pastikan `WP_HOME`/`WP_SITEURL` memakai URL publik HTTPS.
 - Container ini tidak menyediakan HTTPS. Terminasi TLS di reverse proxy
   (Nginx, Caddy, atau Cloudflare Tunnel).
 
-## 6. Yang sudah diuji
+## 7. Yang sudah diuji
 
 - `docker compose config` valid.
 - `docker compose up -d` dari volume kosong: MariaDB healthy, WordPress 200,

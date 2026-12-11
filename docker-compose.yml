@@ -58,6 +58,7 @@ services:
       - wp_data:/var/www/html
       - ./ugm-ai-coe:/var/www/html/wp-content/themes/ugm-ai-coe:ro
       - ./docker/setup.sh:/scripts/setup.sh:ro
+      - ./migration:/migration:ro
     user: "33:33"
     entrypoint: /bin/sh
     command: /scripts/setup.sh
