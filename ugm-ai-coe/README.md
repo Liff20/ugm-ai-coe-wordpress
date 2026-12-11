@@ -112,7 +112,7 @@ cp .env.example .env   # ganti password
 docker compose up -d
 ```
 
-WordPress berjalan di `http://localhost:8088` dengan theme ini aktif dan
+WordPress berjalan di `http://localhost:8088/ugmai/` dengan theme ini aktif dan
 halaman utama sudah dibuat otomatis. Lihat `README-docker.md` untuk detail.
 
 ## Catatan desain

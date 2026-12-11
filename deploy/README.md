@@ -2,7 +2,7 @@
 
 Target dari sesi sebelumnya:
 
-- Host: `magangbtd02` / `10.14.7.233`
+- Host: `magangbtd02` / `10.14.7.237`
 - OS: Linux Mint 22.3 (Ubuntu 24.04 base), x86_64
 - User: `magangbtd`
 - Disk: ±468 GB free
@@ -50,7 +50,7 @@ sudo usermod -aG docker magangbtd
 Dari laptop:
 
 ```bash
-scp ugm-ai-coe-server.tar.gz magangbtd@10.14.7.233:~/
+scp ugm-ai-coe-server.tar.gz magangbtd@10.14.7.237:~/
 ```
 
 Di server:
@@ -75,7 +75,7 @@ Isi:
 
 ```dotenv
 WP_PORT=8088
-WP_URL=http://10.14.7.233:8088
+WP_URL=http://10.14.7.237:8088/ugmai
 
 DB_PASSWORD=<password-acak>
 DB_ROOT_PASSWORD=<password-acak>
@@ -86,7 +86,7 @@ Gunakan `openssl rand -base64 24` untuk tiap password.
 
 Catatan `WP_URL`:
 
-- Untuk akses LAN kampus: `http://10.14.7.233:8088`
+- Untuk akses LAN kampus: `http://10.14.7.237:8088/ugmai/`
 - Untuk domain publik: `https://ai-nama.ugm.ac.id` dan letakkan Nginx/Caddy
   di depan port 8088.
 - Jangan memakai `localhost` kalau situs diakses dari komputer lain.
@@ -116,14 +116,14 @@ Yang terjadi otomatis:
 
 Buka:
 
-- Situs: `http://10.14.7.233:8088`
-- Admin: `http://10.14.7.233:8088/wp-admin/`
+- Situs: `http://10.14.7.237:8088/ugmai/`
+- Admin: `http://10.14.7.237:8088/ugmai/wp-admin/`
 
 Login memakai `WP_ADMIN_USER` / `WP_ADMIN_PASSWORD` dari `.env`.
 
 ## 5. Akses dari luar jaringan kampus
 
-`10.14.7.233` adalah alamat privat. Dari luar, pilih salah satu:
+`10.14.7.237` adalah alamat privat. Dari luar, pilih salah satu:
 
 - VPN kampus, lalu akses IP tersebut.
 - Reverse proxy di server yang punya IP publik.

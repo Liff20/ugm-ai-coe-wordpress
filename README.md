@@ -22,7 +22,7 @@ curl -L https://github.com/Liff20/ugm-ai-coe-wordpress/archive/refs/heads/main.t
 cd ugm-ai-coe-wordpress-main
 ```
 
-Buka `http://<ip-server>:8088`. WordPress admin: `/wp-admin/`.
+Buka `http://<ip-server>:8088/ugmai/`. WordPress admin: `/ugmai/wp-admin/`.
 
 ## Impor berita
 

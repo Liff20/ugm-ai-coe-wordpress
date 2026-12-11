@@ -23,7 +23,7 @@ docker compose up -d
 echo ""
 echo "Menunggu WordPress siap..."
 for i in $(seq 1 30); do
-  code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:${WP_PORT:-8088}/" || true)
+  code=$(curl -sL -o /dev/null -w '%{http_code}' "http://127.0.0.1:${WP_PORT:-8088}/ugmai/" || true)
   if [ "$code" = "200" ]; then
     echo "WordPress merespons 200."
     echo "Buka: ${WP_URL:-http://localhost:${WP_PORT:-8088}}"

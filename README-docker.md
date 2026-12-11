@@ -39,7 +39,7 @@ Yang terjadi:
   - membuat menu Primary,
   - mengatur permalink ke `/%postname%/`.
 
-Buka **http://localhost:8088**. Login memakai `WP_ADMIN_USER` dan
+Buka **http://localhost:8088/ugmai/**. Login memakai `WP_ADMIN_USER` dan
 `WP_ADMIN_PASSWORD` dari `.env`.
 
 Halaman sudah dibuat, tetapi isi About/Programs/Regulation/Contact masih kosong;
@@ -67,21 +67,21 @@ About. Detail ada di `migration/README.md`.
 
 ## 3. Domain via Cloudflare Tunnel
 
-Domain `dts-lab.web.id` memakai Cloudflare. Cara paling bersih: subdomain
-`ugmai.dts-lab.web.id`, bukan path `/ugmai`, karena path harus diproxy oleh
-server asal `dts-lab` yang tidak kita kelola.
+Domain `dts-lab.web.id` memakai Cloudflare. Tunnel mengekspos reverse proxy
+internal, jadi URL publiknya mengikuti path `/ugmai/`. Konfigurasi ini berguna
+kalau server tidak punya IP publik.
 
 1. Cloudflare Zero Trust → **Networks → Tunnels → Create a tunnel**.
 2. Pilih **Cloudflared**, beri nama `ugm-ai-coe`.
 3. Di tab **Public Hostname**, tambah:
    - Subdomain: `ugmai`
    - Domain: `dts-lab.web.id`
-   - Service: `http://wordpress:80`
+   - Service: `http://proxy:80`
 4. Copy token tunnel.
 5. Di `.env` server:
 
 ```dotenv
-WP_URL=https://ugmai.dts-lab.web.id
+WP_URL=https://ugmai.dts-lab.web.id/ugmai
 CLOUDFLARE_TUNNEL_TOKEN=token-dari-cloudflare
 ```
 
@@ -96,7 +96,7 @@ Cloudflare akan membuat DNS dan HTTPS otomatis; tidak perlu membuka port 8088
 ke internet. Cek:
 
 ```bash
-curl -I https://ugmai.dts-lab.web.id/
+curl -I https://ugmai.dts-lab.web.id/ugmai/
 ```
 
 Kalau ingin tetap `dts-lab.web.id/ugmai` (path), itu bukan tugas DNS. Harus ada
@@ -117,16 +117,13 @@ bisa dilakukan kalau kamu punya akses konfigurasi server `dts-lab`.
 
 ## 4. Subpath `/ugmai`
 
-Kalau `dts-lab.web.id` tetap dipakai dan kamu punya akses Nginx di server itu,
-pasang `deploy/nginx-subpath.conf`, lalu set:
+Stack ini sudah memakai reverse proxy internal: situs dilayani di
+`http://<host>:8088/ugmai/`, dan root `http://<host>:8088/` dialihkan ke sana.
+Tidak perlu konfigurasi Nginx tambahan.
 
-```dotenv
-WP_URL=https://dts-lab.web.id/ugmai
-```
-
-dan recreate WordPress. Panduan lengkap ada di `deploy/README-subpath.md`.
-Ini tidak bisa dilakukan hanya lewat admin WordPress atau DNS Cloudflare —
-harus ada reverse proxy di origin `dts-lab.web.id`.
+Kalau ingin path lain, edit `docker/nginx-subpath.conf` dan `WP_URL`. Untuk
+memasang subpath di domain lain yang punya Nginx sendiri, lihat
+`deploy/README-subpath.md`.
 
 ## 5. Mengedit theme
 

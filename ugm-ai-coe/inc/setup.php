@@ -102,3 +102,17 @@ function ugm_subpath_login_redirect( $redirect_to, $requested, $user ) {
 	return $redirect_to;
 }
 add_filter( 'login_redirect', 'ugm_subpath_login_redirect', 10, 3 );
+
+/**
+ * A subpath reverse proxy strips /ugmai before WordPress sees the request.
+ * WordPress would otherwise canonical-redirect the stripped path back to
+ * /ugmai forever. Disable that redirect only when a subpath is configured.
+ */
+function ugm_subpath_disable_canonical( $redirect_url, $requested_url ) {
+	$path = wp_parse_url( home_url( '/' ), PHP_URL_PATH );
+	if ( $path && '/' !== $path ) {
+		return false;
+	}
+	return $redirect_url;
+}
+add_filter( 'redirect_canonical', 'ugm_subpath_disable_canonical', 10, 2 );
