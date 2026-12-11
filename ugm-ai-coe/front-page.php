@@ -23,6 +23,11 @@ $gallery_query = new WP_Query( array(
 ?>
 
 <section class="home-hero">
+	<div class="home-hero-washes" aria-hidden="true">
+		<span class="hero-wash is-a"></span>
+		<span class="hero-wash is-b"></span>
+		<span class="hero-wash is-c"></span>
+	</div>
 	<canvas class="hero-field" aria-hidden="true"></canvas>
 	<div class="wrap home-hero-inner">
 		<div class="home-hero-main">

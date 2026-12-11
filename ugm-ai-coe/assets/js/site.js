@@ -61,6 +61,7 @@
     var ctx = canvas.getContext("2d");
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var pointer = { x: -9999, y: -9999, active: false };
+    var target = { x: -9999, y: -9999, active: false };
     var width = 0;
     var height = 0;
     var dpr = 1;
@@ -96,17 +97,26 @@
 
     function onPointerMove(event) {
       var rect = canvas.getBoundingClientRect();
-      pointer.x = event.clientX - rect.left;
-      pointer.y = event.clientY - rect.top;
-      pointer.active =
-        pointer.x >= 0 && pointer.y >= 0 && pointer.x <= width && pointer.y <= height;
+      target.x = event.clientX - rect.left;
+      target.y = event.clientY - rect.top;
+      target.active =
+        target.x >= 0 && target.y >= 0 && target.x <= width && target.y <= height;
     }
 
     function onPointerLeave() {
-      pointer.active = false;
+      target.active = false;
     }
 
     function draw(now) {
+      // Ease the glow toward the cursor instead of snapping every frame.
+      if (target.active) {
+        pointer.x += (target.x - pointer.x) * 0.12;
+        pointer.y += (target.y - pointer.y) * 0.12;
+        pointer.active = true;
+      } else {
+        pointer.active = false;
+      }
+
       ctx.clearRect(0, 0, width, height);
       var time = now * 0.00022;
       var radius = Math.min(230, Math.max(150, width * 0.17));

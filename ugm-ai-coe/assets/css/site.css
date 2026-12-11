@@ -4280,3 +4280,82 @@ h3 {
 .expertise-detail[hidden] {
   display: none !important;
 }
+
+/* Soft ambient washes in the hero, inspired by the smart-agri landing page. */
+.home-hero-washes {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-wash {
+  position: absolute;
+  width: min(900px, 90vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.5;
+  will-change: transform;
+  transform: translateZ(0);
+  background: radial-gradient(
+    closest-side,
+    rgb(20 145 155 / 0.3),
+    rgb(20 145 155 / 0.1) 48%,
+    transparent 72%
+  );
+}
+
+.hero-wash.is-a {
+  top: -10%;
+  left: -18%;
+  animation: hero-wash-a 26s ease-in-out infinite;
+}
+
+.hero-wash.is-b {
+  top: 14%;
+  right: -16%;
+  opacity: 0.42;
+  background: radial-gradient(
+    closest-side,
+    rgb(254 205 40 / 0.2),
+    rgb(254 205 40 / 0.06) 48%,
+    transparent 72%
+  );
+  animation: hero-wash-b 32s ease-in-out infinite;
+}
+
+.hero-wash.is-c {
+  top: 48%;
+  left: -12%;
+  opacity: 0.38;
+  background: radial-gradient(
+    closest-side,
+    rgb(58 125 168 / 0.35),
+    rgb(58 125 168 / 0.08) 48%,
+    transparent 72%
+  );
+  animation: hero-wash-c 38s ease-in-out infinite;
+}
+
+@keyframes hero-wash-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-8%, 10%) scale(1.15); }
+}
+
+@keyframes hero-wash-b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(10%, -6%) scale(1.1); }
+}
+
+@keyframes hero-wash-c {
+  0%, 100% { transform: translate(0, 0) scale(1.05); }
+  50% { transform: translate(-6%, -8%) scale(0.92); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-wash {
+    animation: none;
+  }
+}
