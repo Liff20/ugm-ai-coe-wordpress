@@ -8,6 +8,11 @@ if [ ! -f .env ]; then
   exit 1
 fi
 
+# Load WP_PORT/WP_URL so the status output matches the running site.
+set -a
+. ./.env
+set +a
+
 if grep -qE 'change-this|change-me' .env; then
   echo "Masih ada password placeholder di .env."
   echo "Ganti dulu DB_PASSWORD, DB_ROOT_PASSWORD, dan WP_ADMIN_PASSWORD."
