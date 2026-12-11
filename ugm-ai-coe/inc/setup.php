@@ -123,11 +123,22 @@ add_filter( 'redirect_canonical', 'ugm_subpath_disable_canonical', 10, 2 );
  * login to the site root. Restore the prefix for admin/login requests only.
  */
 function ugm_subpath_request_uri() {
-	if ( empty( $_SERVER['HTTP_X_FORWARDED_PREFIX'] ) || empty( $_SERVER['REQUEST_URI'] ) ) {
+	if ( empty( $_SERVER['REQUEST_URI'] ) ) {
 		return;
 	}
-	$prefix = '/' . trim( sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_FORWARDED_PREFIX'] ) ), '/' );
-	$uri    = wp_unslash( $_SERVER['REQUEST_URI'] );
+	$prefix = '';
+	if ( ! empty( $_SERVER['HTTP_X_FORWARDED_PREFIX'] ) ) {
+		$prefix = '/' . trim( sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_FORWARDED_PREFIX'] ) ), '/' );
+	} else {
+		$home_path = wp_parse_url( home_url( '/' ), PHP_URL_PATH );
+		if ( $home_path ) {
+			$prefix = '/' . trim( $home_path, '/' );
+		}
+	}
+	if ( ! $prefix || '/' === $prefix ) {
+		return;
+	}
+	$uri = wp_unslash( $_SERVER['REQUEST_URI'] );
 	if ( 0 === strpos( $uri, $prefix ) ) {
 		return;
 	}
