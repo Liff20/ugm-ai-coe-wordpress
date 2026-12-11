@@ -295,9 +295,10 @@ function ugm_centres() {
 		array(
 			'name'    => 'TraceTB AI for Healthcare',
 			'desc'    => 'Breathe. Analyze. Detect. Electronic nose technology, AI, and edge-cloud computing read tuberculosis-associated VOC patterns in exhaled breath for faster, non-invasive screening.',
-			'image'   => 'tracetb.png',
-			'href'    => '',
-			'group'   => 'group',
+			'image'      => 'tracetb.png',
+			'href'       => 'https://dts-lab.web.id/ugmai/wp-login.php',
+			'link_label' => 'Portal login',
+			'group'      => 'group',
 		),
 	);
 }

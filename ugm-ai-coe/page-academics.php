@@ -82,7 +82,7 @@ $theme_uri   = get_template_directory_uri();
 		</div>
 		<ul class="centers-grid">
 			<?php foreach ( $groups as $centre ) : ?>
-				<li><article class="centers-card"><div class="centers-media"><img src="<?php echo esc_url( $theme_uri . '/assets/images/' . $centre['image'] ); ?>" alt="" loading="lazy" /></div><div class="centers-body"><h3><?php echo esc_html( $centre['name'] ); ?></h3><p><?php echo esc_html( $centre['desc'] ); ?></p><?php if ( $centre['href'] ) : ?><a class="centers-link" href="<?php echo esc_url( $centre['href'] ); ?>" target="_blank" rel="noreferrer"><?php esc_html_e( 'Visit website', 'ugm-ai-coe' ); ?> <span aria-hidden="true">↗</span></a><?php endif; ?></div></article></li>
+				<li><article class="centers-card"><div class="centers-media"><img src="<?php echo esc_url( $theme_uri . '/assets/images/' . $centre['image'] ); ?>" alt="" loading="lazy" /></div><div class="centers-body"><h3><?php echo esc_html( $centre['name'] ); ?></h3><p><?php echo esc_html( $centre['desc'] ); ?></p><?php if ( $centre['href'] ) : ?><a class="centers-link" href="<?php echo esc_url( $centre['href'] ); ?>" target="_blank" rel="noreferrer"><?php echo esc_html( $centre['link_label'] ?? __( 'Visit website', 'ugm-ai-coe' ) ); ?> <span aria-hidden="true">↗</span></a><?php endif; ?></div></article></li>
 			<?php endforeach; ?>
 		</ul>
 	</div>
@@ -96,7 +96,7 @@ $theme_uri   = get_template_directory_uri();
 		</div>
 		<ul class="centers-grid is-groups">
 			<?php foreach ( $research as $centre ) : ?>
-				<li><article class="centers-card is-group"><div class="centers-media"><img src="<?php echo esc_url( $theme_uri . '/assets/images/' . $centre['image'] ); ?>" alt="" loading="lazy" /></div><div class="centers-body"><h3><?php echo esc_html( $centre['name'] ); ?></h3><p><?php echo esc_html( $centre['desc'] ); ?></p><?php if ( $centre['href'] ) : ?><a class="centers-link" href="<?php echo esc_url( $centre['href'] ); ?>" target="_blank" rel="noreferrer"><?php esc_html_e( 'Visit website', 'ugm-ai-coe' ); ?> <span aria-hidden="true">↗</span></a><?php endif; ?></div></article></li>
+				<li><article class="centers-card is-group"><div class="centers-media"><img src="<?php echo esc_url( $theme_uri . '/assets/images/' . $centre['image'] ); ?>" alt="" loading="lazy" /></div><div class="centers-body"><h3><?php echo esc_html( $centre['name'] ); ?></h3><p><?php echo esc_html( $centre['desc'] ); ?></p><?php if ( $centre['href'] ) : ?><a class="centers-link" href="<?php echo esc_url( $centre['href'] ); ?>" target="_blank" rel="noreferrer"><?php echo esc_html( $centre['link_label'] ?? __( 'Visit website', 'ugm-ai-coe' ) ); ?> <span aria-hidden="true">↗</span></a><?php endif; ?></div></article></li>
 			<?php endforeach; ?>
 		</ul>
 	</div>
