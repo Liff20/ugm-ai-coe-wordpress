@@ -1,0 +1,7 @@
+.env
+*.log
+.DS_Store
+
+deploy/ugm-ai-coe-server/
+deploy/*.tar.gz
+ugm-ai-coe.zip

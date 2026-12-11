@@ -1,0 +1,87 @@
+<?php
+/**
+ * Theme setup and assets.
+ *
+ * @package UGM_AI_CoE
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+function ugm_theme_setup() {
+	load_theme_textdomain( 'ugm-ai-coe', get_template_directory() . '/languages' );
+
+	add_theme_support( 'title-tag' );
+	add_theme_support( 'post-thumbnails' );
+	add_theme_support( 'automatic-feed-links' );
+	add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script' ) );
+	add_theme_support( 'custom-logo', array(
+		'height'      => 80,
+		'width'       => 240,
+		'flex-height' => true,
+		'flex-width'  => true,
+	) );
+	add_theme_support( 'align-wide' );
+	add_theme_support( 'responsive-embeds' );
+	add_theme_support( 'editor-styles' );
+	add_editor_style( 'assets/css/site.css' );
+
+	add_image_size( 'ugm-news-card', 900, 560, true );
+	add_image_size( 'ugm-news-wide', 1800, 1000, true );
+
+	register_nav_menus( array(
+		'primary'        => __( 'Primary menu', 'ugm-ai-coe' ),
+		'footer-about'   => __( 'Footer: About', 'ugm-ai-coe' ),
+		'footer-programs'=> __( 'Footer: Programs', 'ugm-ai-coe' ),
+		'footer-explore' => __( 'Footer: Explore', 'ugm-ai-coe' ),
+	) );
+}
+add_action( 'after_setup_theme', 'ugm_theme_setup' );
+
+function ugm_theme_assets() {
+	$uri = get_template_directory_uri();
+
+	wp_enqueue_style( 'ugm-tokens', $uri . '/assets/css/tokens.css', array(), UGM_THEME_VERSION );
+	wp_enqueue_style( 'ugm-fonts', $uri . '/assets/css/fonts.css', array( 'ugm-tokens' ), UGM_THEME_VERSION );
+	wp_enqueue_style( 'ugm-site', $uri . '/assets/css/site.css', array( 'ugm-tokens', 'ugm-fonts' ), UGM_THEME_VERSION );
+	wp_enqueue_style( 'ugm-theme', get_stylesheet_uri(), array( 'ugm-site' ), UGM_THEME_VERSION );
+
+	wp_enqueue_script(
+		'ugm-site',
+		$uri . '/assets/js/site.js',
+		array(),
+		UGM_THEME_VERSION,
+		true
+	);
+}
+add_action( 'wp_enqueue_scripts', 'ugm_theme_assets' );
+
+function ugm_content_width() {
+	$GLOBALS['content_width'] = 1200;
+}
+add_action( 'after_setup_theme', 'ugm_content_width', 0 );
+
+function ugm_excerpt_length() {
+	return 28;
+}
+add_filter( 'excerpt_length', 'ugm_excerpt_length' );
+
+function ugm_excerpt_more() {
+	return '…';
+}
+add_filter( 'excerpt_more', 'ugm_excerpt_more' );
+
+function ugm_body_classes( $classes ) {
+	$classes[] = 'ugm-wp';
+	if ( is_front_page() ) {
+		$classes[] = 'ugm-front';
+	}
+	return $classes;
+}
+add_filter( 'body_class', 'ugm_body_classes' );
+
+function ugm_skip_link() {
+	echo '<a class="skip-link" href="#main">' . esc_html__( 'Skip to content', 'ugm-ai-coe' ) . '</a>';
+}
+add_action( 'wp_body_open', 'ugm_skip_link' );

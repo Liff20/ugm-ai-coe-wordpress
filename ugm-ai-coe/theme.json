@@ -1,0 +1,43 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "settings": {
+    "appearanceTools": true,
+    "layout": {
+      "contentSize": "760px",
+      "wideSize": "1200px"
+    },
+    "color": {
+      "palette": [
+        { "slug": "deep-sea", "color": "#013a55", "name": "Deep Sea Blue" },
+        { "slug": "ugm-gold", "color": "#fecd28", "name": "UGM Gold" },
+        { "slug": "ink", "color": "#0d2b3a", "name": "Ink" },
+        { "slug": "canvas", "color": "#f7f9fa", "name": "Canvas" }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "fontFamily": "\"Gama Sans\", system-ui, -apple-system, sans-serif",
+          "slug": "gama",
+          "name": "Gama Sans"
+        },
+        {
+          "fontFamily": "\"Gama Serif\", Georgia, serif",
+          "slug": "gama-serif",
+          "name": "Gama Serif"
+        }
+      ],
+      "fontSizes": [
+        { "slug": "small", "size": "0.875rem", "name": "Small" },
+        { "slug": "normal", "size": "1rem", "name": "Normal" },
+        { "slug": "large", "size": "1.5rem", "name": "Large" },
+        { "slug": "x-large", "size": "2.25rem", "name": "Extra large" }
+      ]
+    }
+  },
+  "styles": {
+    "color": { "background": "#f7f9fa", "text": "#0d2b3a" },
+    "typography": { "fontFamily": "var(--wp--preset--font-family--gama)" }
+  }
+}

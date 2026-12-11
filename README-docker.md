@@ -1,0 +1,122 @@
+# Docker — UGM AI CoE WordPress
+
+Dua cara memakai Docker:
+
+1. **Development / demo** — `docker-compose.yml`: WordPress + MariaDB, theme
+   di-mount langsung dari folder ini. Cocok untuk mencoba dan mengedit theme.
+2. **Production image** — `Dockerfile`: theme dibakar ke dalam image WordPress.
+   Cocok untuk deploy ke server.
+
+## 1. Jalankan lokal
+
+```bash
+cd wordpress-theme
+cp .env.example .env
+```
+
+Ganti semua password di `.env`. Contoh membuat password acak:
+
+```bash
+openssl rand -base64 24
+```
+
+Lalu:
+
+```bash
+docker compose up -d
+```
+
+Yang terjadi:
+
+- MariaDB dibuat dan ditunggu sampai sehat.
+- WordPress resmi (`wordpress:php8.3-apache`) dijalankan di port `8088`.
+- Container `cli` menunggu WordPress siap, lalu:
+  - install WordPress jika belum ada,
+  - mengaktifkan theme `ugm-ai-coe`,
+  - membuat halaman Home, News, Learning & Research, Research, Programs,
+    Regulation & Policy, About, Contact,
+  - memasang template halaman yang sesuai,
+  - membuat menu Primary,
+  - mengatur permalink ke `/%postname%/`.
+
+Buka **http://localhost:8088**. Login memakai `WP_ADMIN_USER` dan
+`WP_ADMIN_PASSWORD` dari `.env`.
+
+Halaman sudah dibuat, tetapi isi About/Programs/Regulation/Contact masih kosong;
+isi lewat editor WordPress. Berita memakai Posts biasa.
+
+Cek proses instalasi:
+
+```bash
+docker compose logs -f cli
+```
+
+`cli` selesai dengan exit 0 adalah normal; dia container sekali jalan.
+
+## 2. Mengedit theme
+
+Theme di-mount read-only dari `./ugm-ai-coe` ke
+`/var/www/html/wp-content/themes/ugm-ai-coe`. Edit file PHP/CSS di folder itu,
+lalu refresh browser. Tidak perlu rebuild image.
+
+Kalau mengubah `style.css` atau file PHP, WordPress langsung membaca perubahan.
+Untuk production, jangan pakai bind mount; pakai image hasil build.
+
+## 3. Perintah harian
+
+```bash
+docker compose ps                 # status
+docker compose logs -f wordpress  # log Apache/PHP
+docker compose logs -f cli        # log instalasi
+docker compose stop               # stop, data tetap
+docker compose down               # stop + hapus container, volume tetap
+docker compose down -v            # stop + hapus database & uploads (reset total)
+```
+
+Menjalankan WP-CLI manual:
+
+```bash
+docker compose run --rm cli wp option get siteurl --allow-root
+docker compose run --rm cli wp post list --allow-root
+```
+
+## 4. Build image production
+
+```bash
+docker build -t ugm-ai-coe-wp:1.0.0 .
+```
+
+Image ini berisi WordPress + theme. Upload ke registry, lalu jalankan dengan
+MariaDB dan dua volume:
+
+```bash
+docker run -d --name ugm-wp \
+  -p 8080:80 \
+  -e WORDPRESS_DB_HOST=db:3306 \
+  -e WORDPRESS_DB_NAME=wordpress \
+  -e WORDPRESS_DB_USER=wordpress \
+  -e WORDPRESS_DB_PASSWORD='...' \
+  -e WORDPRESS_CONFIG_EXTRA="define('WP_HOME','https://ai.example.ac.id'); define('WP_SITEURL','https://ai.example.ac.id');" \
+  -v ugm_wp_data:/var/www/html \
+  ugm-ai-coe-wp:1.0.0
+```
+
+Praktisnya, gunakan compose production dengan image hasil build dan tanpa bind
+mount theme. Pastikan `WP_HOME`/`WP_SITEURL` memakai URL publik HTTPS.
+
+## 5. Catatan produksi
+
+- Jangan commit `.env`; file itu sudah masuk `.gitignore`.
+- Ganti `WP_ADMIN_PASSWORD` sebelum deploy.
+- Di belakang Nginx/Caddy, set `WP_URL` ke URL publik, bukan `localhost`.
+- Backup volume `wp_data` (core + uploads) dan `db_data` (database).
+- Untuk multisite UGM, theme tetap perlu diaktifkan oleh network admin.
+- Container ini tidak menyediakan HTTPS. Terminasi TLS di reverse proxy
+  (Nginx, Caddy, atau Cloudflare Tunnel).
+
+## 6. Yang sudah diuji
+
+- `docker compose config` valid.
+- `docker compose up -d` dari volume kosong: MariaDB healthy, WordPress 200,
+  `cli` install + activate theme + set permalink, exit 0.
+- Homepage `http://localhost:8088` menampilkan theme UGM AI CoE.

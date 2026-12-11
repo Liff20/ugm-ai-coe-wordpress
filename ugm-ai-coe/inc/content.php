@@ -1,0 +1,199 @@
+<?php
+/**
+ * Editorial content used by the theme templates.
+ *
+ * These arrays are the defaults. News is always pulled from WordPress posts;
+ * these are the static sections that can later move to blocks or custom fields.
+ *
+ * @package UGM_AI_CoE
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+function ugm_focus_areas() {
+	return array(
+		array(
+			'slug'    => 'ai4disaster',
+			'name'    => 'AI4Disaster',
+			'summary' => 'Models and maps for hazard, response, and recovery, including the Tech4Disaster programme.',
+		),
+		array(
+			'slug'    => 'ai4health',
+			'name'    => 'AI4Health',
+			'summary' => 'Big data and machine learning for clinical and public-health questions, with the Faculty of Medicine, Public Health and Nursing.',
+		),
+		array(
+			'slug'    => 'ai4smartagriculture',
+			'name'    => 'AI4SmartAgriculture',
+			'summary' => 'Precision agriculture with the Smart Agriculture Research Center: field sensing, drone imagery, and decision support.',
+		),
+		array(
+			'slug'    => 'ai4humanity',
+			'name'    => 'AI4Humanity',
+			'summary' => 'AI in education, culture, and society, including ethics, psychology, and public deliberation.',
+		),
+		array(
+			'slug'    => 'ai4energy',
+			'name'    => 'AI4Energy',
+			'summary' => 'AI for coal, oil, gas, and energy systems, with the Faculty of Engineering and the Faculty of Mathematics and Natural Sciences.',
+		),
+		array(
+			'slug'    => 'ai4policy-ethics-law',
+			'name'    => 'AI4Policy, ethics & law',
+			'summary' => "Governance, ethics, and regulation for AI, with the Center for AI Ethics and UGM's regulation and policy work.",
+		),
+	);
+}
+
+function ugm_programs() {
+	return array(
+		array(
+			'name'    => 'AI Talent Factory',
+			'meta'    => 'Komdigi × UGM · 2026',
+			'summary' => 'Intensive AI training with the Ministry of Communication and Digital Affairs: three learning paths, workshops, and a demo day.',
+			'path'    => 'programs/aitf',
+			'icon'    => 'generative-ai',
+		),
+		array(
+			'name'    => 'AI Institute for Future Life',
+			'meta'    => 'Institute for Future Life',
+			'summary' => 'Cross-faculty research and education around Wanagama Nusantara, connecting AI with forest, health, and green-economy work.',
+			'path'    => 'programs/ai-ifl',
+			'icon'    => 'ai4smartagriculture',
+		),
+		array(
+			'name'    => 'Tech4Disaster',
+			'meta'    => 'Applied AI for disaster response',
+			'summary' => 'A collaborative programme using data, maps, and AI to support field assessment and recovery after disasters.',
+			'path'    => 'programs/tech4disaster',
+			'icon'    => 'ai4disaster',
+		),
+		array(
+			'name'    => 'ElevAIte',
+			'meta'    => 'Certification and master trainer',
+			'summary' => 'AI certification and trainer development with industry partners, aimed at building a national pool of AI talent.',
+			'path'    => 'programs/elevaite',
+			'icon'    => 'ai4humanity',
+		),
+	);
+}
+
+function ugm_process_steps() {
+	return array(
+		array(
+			'number' => '01',
+			'title'  => 'Bring the question',
+			'body'   => 'Tell the centre which problem you are working on: a service, a dataset, a policy question, or a field trial.',
+		),
+		array(
+			'number' => '02',
+			'title'  => 'Match the expertise',
+			'body'   => 'The centre pairs the question with researchers and a focus area, then agrees on scope and an honest timeline.',
+		),
+		array(
+			'number' => '03',
+			'title'  => 'Run a pilot',
+			'body'   => 'A small, time-boxed project tests the approach with real data and the people who will use it.',
+		),
+		array(
+			'number' => '04',
+			'title'  => 'Publish and hand over',
+			'body'   => 'Results, documentation, and lessons are published, and the team that runs the system is trained to keep it.',
+		),
+	);
+}
+
+function ugm_expertise_areas() {
+	return array(
+		array( 'slug' => 'machine-learning', 'name' => 'Machine learning & deep learning', 'ring' => 'method', 'summary' => 'Models that learn from data: prediction, classification, and pattern finding, from faculty datasets to deep networks.', 'apps' => array( 'Prediction', 'Classification', 'Signal analysis' ) ),
+		array( 'slug' => 'computer-vision', 'name' => 'Computer vision', 'ring' => 'method', 'summary' => 'Image and video models for detection, counting, and grading, used in drone surveys, robotics, and quality inspection.', 'apps' => array( 'Crop health mapping', 'Product grading', 'Drone survey' ) ),
+		array( 'slug' => 'data-science', 'name' => 'Data science & big data', 'ring' => 'method', 'summary' => 'Statistical analysis, pipelines, and visualisation for academic, financial, and health data.', 'apps' => array( 'Academic analytics', 'Financial analysis', 'Health data' ) ),
+		array( 'slug' => 'geospatial-ai', 'name' => 'Geospatial AI', 'ring' => 'method', 'summary' => 'Spatial models and maps from the GeoAI and GeoBigData Research Group: remote sensing, spatial data, and high-performance computing.', 'apps' => array( 'Land use mapping', 'Disaster exposure', 'Natural resources' ) ),
+		array( 'slug' => 'generative-ai', 'name' => 'Generative AI', 'ring' => 'method', 'summary' => 'Large language models, retrieval, and fine-tuning for institutional work, taught through the AITF LLM Practitioner path.', 'apps' => array( 'Document assistance', 'Content drafting', 'Question answering' ) ),
+		array( 'slug' => 'robotics', 'name' => 'Robotics & embedded systems', 'ring' => 'method', 'summary' => 'Sensing, control, and instrumentation: robotic arms, portable processing equipment, and embedded devices.', 'apps' => array( 'Agricultural sorting', 'Portable processing', 'Instrumented vehicles' ) ),
+		array( 'slug' => 'ai4disaster', 'name' => 'AI4Disaster', 'ring' => 'domain', 'summary' => 'Models and maps for hazard, response, and recovery, including the Tech4Disaster programme.', 'apps' => array( 'Disaster mapping', 'Rapid assessment', 'Response planning' ) ),
+		array( 'slug' => 'ai4health', 'name' => 'AI4Health', 'ring' => 'domain', 'summary' => 'Big data and machine learning for clinical and public-health questions, with the Faculty of Medicine, Public Health and Nursing.', 'apps' => array( 'Health analytics', 'Surveillance', 'Service planning' ) ),
+		array( 'slug' => 'ai4smartagriculture', 'name' => 'AI4SmartAgriculture', 'ring' => 'domain', 'summary' => 'Precision agriculture with the Smart Agriculture Research Center: field sensing, drone imagery, and decision support.', 'apps' => array( 'Crop monitoring', 'Irrigation scheduling', 'Yield estimation' ) ),
+		array( 'slug' => 'ai4humanity', 'name' => 'AI4Humanity', 'ring' => 'domain', 'summary' => 'AI in education, culture, and society, including ethics, psychology, and public deliberation.', 'apps' => array( 'Learning tools', 'Heritage access', 'Public deliberation' ) ),
+		array( 'slug' => 'ai4energy', 'name' => 'AI4Energy', 'ring' => 'domain', 'summary' => 'AI for coal, oil, gas, and energy systems, with the Faculty of Engineering and the Faculty of Mathematics and Natural Sciences.', 'apps' => array( 'Resource analysis', 'Demand forecasting', 'Process monitoring' ) ),
+		array( 'slug' => 'ai4policy-ethics-law', 'name' => 'AI4Policy, ethics & law', 'ring' => 'domain', 'summary' => "Governance, ethics, and regulation for AI, with the Center for AI Ethics and UGM's regulation and policy work.", 'apps' => array( 'Ethics review', 'Policy drafting', 'Public consultation' ) ),
+	);
+}
+
+function ugm_education_featured() {
+	return array(
+		array( 'title' => 'Magister in Artificial Intelligence', 'faculty' => 'Faculty of Mathematics and Natural Sciences', 'level' => "Master's", 'image' => 'magister-ai.png' ),
+		array( 'title' => 'Doctor in Computer Science', 'faculty' => 'Faculty of Mathematics and Natural Sciences', 'level' => 'Doctorate', 'image' => 'doctor-cs.png' ),
+		array( 'title' => 'Magister in Electrical Engineering', 'faculty' => 'Faculty of Engineering', 'level' => "Master's", 'image' => 'magister-ee.png' ),
+	);
+}
+
+function ugm_education_list() {
+	return array(
+		'graduate' => array(
+			array( 'title' => 'Magister in Computer Science', 'faculty' => 'Faculty of Mathematics and Natural Sciences', 'level' => "Master's" ),
+			array( 'title' => 'Magister in Information technology', 'faculty' => 'Faculty of Engineering', 'level' => "Master's" ),
+			array( 'title' => 'Magister in Biotechnology', 'faculty' => 'Postgraduate Schools', 'level' => "Master's" ),
+			array( 'title' => 'Magister in Electronics & Instrumentation', 'faculty' => 'Faculty of Mathematics and Natural Sciences', 'level' => "Master's" ),
+		),
+		'undergraduate' => array(
+			array( 'title' => 'Bachelor in Computer Science', 'faculty' => 'Faculty of Mathematics and Natural Sciences', 'level' => "Bachelor's" ),
+			array( 'title' => 'Bachelor in Information technology', 'faculty' => 'Faculty of Engineering', 'level' => "Bachelor's" ),
+			array( 'title' => 'Bachelor in Biomedical', 'faculty' => 'Postgraduate Schools', 'level' => "Bachelor's" ),
+			array( 'title' => 'Bachelor Applied', 'faculty' => 'Faculty of Mathematics and Natural Sciences', 'level' => "Bachelor's" ),
+		),
+	);
+}
+
+function ugm_centres() {
+	return array(
+		array(
+			'name'    => 'AI Center, Faculty of Engineering',
+			'desc'    => "Deep learning research for robotics, computer vision, parallel processing, and embedded systems, supported by the faculty's devices and equipment.",
+			'image'   => 'ai-center-ft.png',
+			'href'    => 'https://aicenter.ft.ugm.ac.id/',
+			'group'   => 'centre',
+		),
+		array(
+			'name'    => 'Deep Learning Research Center, FMIPA',
+			'desc'    => 'A research centre for deep learning and its applications across domains, based in the Faculty of Mathematics and Natural Sciences.',
+			'image'   => 'dlrc.png',
+			'href'    => 'https://dlrc.dcseugm.id/',
+			'group'   => 'centre',
+		),
+		array(
+			'name'    => 'Center for Artificial Intelligence Ethics, Faculty of Philosophy',
+			'desc'    => 'Research centre for AI ethics, governance, and the philosophical questions raised by artificial intelligence.',
+			'image'   => 'ai-ethics.png',
+			'href'    => 'https://filsafat.ugm.ac.id/',
+			'group'   => 'centre',
+		),
+		array(
+			'name'    => 'GeoAI and GeoBigData Research Group',
+			'desc'    => 'GeoAI combines spatial science, GIS, AI, data mining, and high-performance computing to extract knowledge from spatial big data.',
+			'image'   => 'geoai.png',
+			'href'    => 'https://geoai.geo.ugm.ac.id/',
+			'group'   => 'group',
+		),
+		array(
+			'name'    => 'Smart Agriculture Research Center',
+			'desc'    => 'Sense. Analyze. Grow. Field sensing and imaging, AI and data analysis helping farmers grow more sustainably, from precision irrigation to early disease detection.',
+			'image'   => 'smartagri.png',
+			'href'    => 'https://www.smart-agri.id/',
+			'group'   => 'group',
+		),
+		array(
+			'name'    => 'TraceTB AI for Healthcare',
+			'desc'    => 'Breathe. Analyze. Detect. Electronic nose technology, AI, and edge-cloud computing read tuberculosis-associated VOC patterns in exhaled breath for faster, non-invasive screening.',
+			'image'   => 'tracetb.png',
+			'href'    => '',
+			'group'   => 'group',
+		),
+	);
+}
+
+function ugm_partner_names() {
+	return array_map( 'trim', explode( ',', ugm_mod( 'partners' ) ) );
+}
