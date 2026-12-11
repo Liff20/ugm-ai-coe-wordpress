@@ -65,7 +65,57 @@ Importer membuat post, kategori, tag SDGs/AI domain/Technology, mengunduh
 gambar utama dan gambar inline dari `ai.ugm.ac.id`, serta mengisi halaman
 About. Detail ada di `migration/README.md`.
 
-## 3. Mengedit theme
+## 3. Domain via Cloudflare Tunnel
+
+Domain `dts-lab.web.id` memakai Cloudflare. Cara paling bersih: subdomain
+`ugmai.dts-lab.web.id`, bukan path `/ugmai`, karena path harus diproxy oleh
+server asal `dts-lab` yang tidak kita kelola.
+
+1. Cloudflare Zero Trust → **Networks → Tunnels → Create a tunnel**.
+2. Pilih **Cloudflared**, beri nama `ugm-ai-coe`.
+3. Di tab **Public Hostname**, tambah:
+   - Subdomain: `ugmai`
+   - Domain: `dts-lab.web.id`
+   - Service: `http://wordpress:80`
+4. Copy token tunnel.
+5. Di `.env` server:
+
+```dotenv
+WP_URL=https://ugmai.dts-lab.web.id
+CLOUDFLARE_TUNNEL_TOKEN=token-dari-cloudflare
+```
+
+6. Jalankan:
+
+```bash
+docker compose --profile tunnel up -d
+docker compose up -d --force-recreate wordpress
+```
+
+Cloudflare akan membuat DNS dan HTTPS otomatis; tidak perlu membuka port 8088
+ke internet. Cek:
+
+```bash
+curl -I https://ugmai.dts-lab.web.id/
+```
+
+Kalau ingin tetap `dts-lab.web.id/ugmai` (path), itu bukan tugas DNS. Harus ada
+reverse proxy di server yang melayani `dts-lab.web.id`:
+
+```nginx
+location /ugmai/ {
+    proxy_pass http://10.14.7.237:8088/;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+}
+```
+
+lalu set `WP_URL=https://dts-lab.web.id/ugmai` dan recreate WordPress. Ini hanya
+bisa dilakukan kalau kamu punya akses konfigurasi server `dts-lab`.
+
+## 4. Mengedit theme
 
 Theme di-mount read-only dari `./ugm-ai-coe` ke
 `/var/www/html/wp-content/themes/ugm-ai-coe`. Edit file PHP/CSS di folder itu,
@@ -74,7 +124,7 @@ lalu refresh browser. Tidak perlu rebuild image.
 Kalau mengubah `style.css` atau file PHP, WordPress langsung membaca perubahan.
 Untuk production, jangan pakai bind mount; pakai image hasil build.
 
-## 4. Perintah harian
+## 5. Perintah harian
 
 ```bash
 docker compose ps                 # status
@@ -92,7 +142,7 @@ docker compose run --rm cli wp option get siteurl --allow-root
 docker compose run --rm cli wp post list --allow-root
 ```
 
-## 5. Build image production
+## 6. Build image production
 
 ```bash
 docker build -t ugm-ai-coe-wp:1.0.0 .
@@ -116,7 +166,7 @@ docker run -d --name ugm-wp \
 Praktisnya, gunakan compose production dengan image hasil build dan tanpa bind
 mount theme. Pastikan `WP_HOME`/`WP_SITEURL` memakai URL publik HTTPS.
 
-## 6. Catatan produksi
+## 7. Catatan produksi
 
 - Jangan commit `.env`; file itu sudah masuk `.gitignore`.
 - Ganti `WP_ADMIN_PASSWORD` sebelum deploy.
@@ -126,7 +176,7 @@ mount theme. Pastikan `WP_HOME`/`WP_SITEURL` memakai URL publik HTTPS.
 - Container ini tidak menyediakan HTTPS. Terminasi TLS di reverse proxy
   (Nginx, Caddy, atau Cloudflare Tunnel).
 
-## 7. Yang sudah diuji
+## 8. Yang sudah diuji
 
 - `docker compose config` valid.
 - `docker compose up -d` dari volume kosong: MariaDB healthy, WordPress 200,

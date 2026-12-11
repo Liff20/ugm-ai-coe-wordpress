@@ -38,6 +38,14 @@ services:
       - wp_data:/var/www/html
       - ./ugm-ai-coe:/var/www/html/wp-content/themes/ugm-ai-coe:ro
 
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    profiles: ["tunnel"]
+    depends_on:
+      - wordpress
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN}
+
   cli:
     image: wordpress:cli-php8.3
     depends_on:
