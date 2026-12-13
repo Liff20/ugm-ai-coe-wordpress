@@ -880,7 +880,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
     gap: clamp(1.25rem, 0.8rem + 1.8vw, 2.25rem);
-    align-items: stretch;
+    align-items: start;
   }
 
   .expertise-map-card {
