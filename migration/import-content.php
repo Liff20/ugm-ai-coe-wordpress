@@ -246,6 +246,9 @@ foreach ( $items as $item ) {
 
 	update_post_meta( $post_id, '_ugm_reading_time', (int) ( $item['reading_time'] ?? 2 ) );
 	update_post_meta( $post_id, '_ugm_source_url', esc_url_raw( $item['source_url'] ?? '' ) );
+	if ( ! empty( $item['language'] ) ) {
+		update_post_meta( $post_id, '_ugm_content_language', sanitize_key( $item['language'] ) );
+	}
 
 	ugm_import_log( sprintf( '%s: %s', $existing ? 'updated' : 'created', $item['title'] ?? $slug ) );
 }
