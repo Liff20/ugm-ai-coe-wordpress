@@ -23,8 +23,8 @@ foreach ( $domains as $index => $area ) {
 foreach ( $methods as $index => $area ) {
 	$angle = deg2rad( -60 + ( $index * 360 ) / max( 1, count( $methods ) ) );
 	$points[ $area['slug'] ] = array(
-		'x' => 50 + 19 * cos( $angle ),
-		'y' => 50 + 19 * sin( $angle ),
+		'x' => 50 + 22 * cos( $angle ),
+		'y' => 50 + 22 * sin( $angle ),
 	);
 }
 
