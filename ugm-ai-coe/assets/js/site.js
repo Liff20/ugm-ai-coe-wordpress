@@ -225,6 +225,7 @@
   var caption = explorer.querySelector("[data-expertise-caption]");
   var map = explorer.querySelector("[data-expertise-map]");
   var svg = explorer.querySelector("[data-expertise-links]");
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!nodes.length || !panels.length) return;
 
   var bySlug = {};
@@ -232,31 +233,72 @@
     bySlug[node.getAttribute("data-slug")] = node;
   });
 
+  var frame = 0;
+  var traveling = [];
+  var lastFrame = 0;
+
+  function animateDots(now) {
+    if (!traveling.length) {
+      frame = 0;
+      return;
+    }
+    var delta = Math.min(now - lastFrame, 64);
+    lastFrame = now;
+
+    traveling.forEach(function (item) {
+      item.progress = (item.progress + delta / 1800) % 1;
+      item.dot.setAttribute("cx", item.x1 + (item.x2 - item.x1) * item.progress);
+      item.dot.setAttribute("cy", item.y1 + (item.y2 - item.y1) * item.progress);
+    });
+
+    frame = window.requestAnimationFrame(animateDots);
+  }
+
   function drawLines(active) {
     if (!svg || !active) return;
+    if (frame) {
+      window.cancelAnimationFrame(frame);
+      frame = 0;
+    }
+    traveling = [];
     while (svg.firstChild) svg.removeChild(svg.firstChild);
+
     var x1 = Number(active.getAttribute("data-x"));
     var y1 = Number(active.getAttribute("data-y"));
     var connections = (active.getAttribute("data-connections") || "").split(",").filter(Boolean);
+
     connections.forEach(function (slug) {
       var target = bySlug[slug];
       if (!target) return;
+      var x2 = Number(target.getAttribute("data-x"));
+      var y2 = Number(target.getAttribute("data-y"));
+
       var line = document.createElementNS("http://www.w3.org/2000/svg", "line");
       line.setAttribute("x1", x1);
       line.setAttribute("y1", y1);
-      line.setAttribute("x2", target.getAttribute("data-x"));
-      line.setAttribute("y2", target.getAttribute("data-y"));
+      line.setAttribute("x2", x2);
+      line.setAttribute("y2", y2);
       line.setAttribute("vector-effect", "non-scaling-stroke");
-      line.setAttribute("pathLength", "1");
       svg.appendChild(line);
 
       var dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-      dot.setAttribute("cx", String((x1 + Number(target.getAttribute("data-x"))) / 2));
-      dot.setAttribute("cy", String((y1 + Number(target.getAttribute("data-y"))) / 2));
-      dot.setAttribute("r", "0.55");
+      dot.setAttribute("r", "0.68");
       dot.setAttribute("class", "expertise-link-dot");
+      if (!reduceMotion) {
+        dot.setAttribute("cx", x1);
+        dot.setAttribute("cy", y1);
+        traveling.push({ dot: dot, x1: x1, y1: y1, x2: x2, y2: y2, progress: 0 });
+      } else {
+        dot.setAttribute("cx", (x1 + x2) / 2);
+        dot.setAttribute("cy", (y1 + y2) / 2);
+      }
       svg.appendChild(dot);
     });
+
+    if (!reduceMotion && traveling.length) {
+      lastFrame = performance.now();
+      frame = window.requestAnimationFrame(animateDots);
+    }
   }
 
   function select(slug, shouldScroll) {
@@ -310,7 +352,10 @@
     });
   });
 
-  select(nodes[0].getAttribute("data-slug"), false);
+  var initialNode = nodes.find(function (node) {
+    return node.classList.contains("is-domain");
+  }) || nodes[0];
+  select(initialNode.getAttribute("data-slug"), false);
 })();
 
 (function () {

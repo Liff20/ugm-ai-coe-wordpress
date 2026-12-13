@@ -28,7 +28,7 @@ foreach ( $methods as $index => $area ) {
 	);
 }
 
-$active = $areas[0];
+$active = $domains[0] ?? $areas[0];
 $by_slug = array();
 foreach ( $areas as $area ) {
 	$by_slug[ $area['slug'] ] = $area;

@@ -4421,24 +4421,19 @@ html.ugm-reveal-ready .ugm-reveal.is-visible {
   pointer-events: none;
 }
 
-.expertise-links line {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: expertise-draw 520ms var(--ease) forwards;
+.expertise-link-dot {
+  fill: var(--ugm-gold);
+  opacity: 1;
+  filter: drop-shadow(0 0 3px rgb(254 205 40 / 0.75));
 }
 
-.expertise-link-dot {
-  fill: var(--ugm-blue);
-  opacity: 0.9;
+.expertise-links line {
+  stroke-dasharray: none;
 }
 
 @keyframes expertise-pulse {
   0% { transform: scale(0.82); opacity: 0.65; }
   75%, 100% { transform: scale(1.65); opacity: 0; }
-}
-
-@keyframes expertise-draw {
-  to { stroke-dashoffset: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -4478,6 +4473,3 @@ html.ugm-reveal-ready .ugm-reveal.is-visible {
   animation-duration: 3s;
 }
 
-.expertise-links line {
-  animation-duration: 700ms;
-}
