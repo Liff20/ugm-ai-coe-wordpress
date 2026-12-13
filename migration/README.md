@@ -51,6 +51,20 @@ docker compose run --rm \
   --entrypoint wp cli eval-file /migration/import-content.php
 ```
 
+## Berita UGM–KAGAMA 11 Desember 2026
+
+Batch ini berisi 5 topik dalam versi Inggris dan Indonesia (10 post). Dua tautan
+NARAGA digabung menjadi satu berita; tautan lainnya menjadi berita tersendiri.
+
+```bash
+docker compose run --rm \
+  -e UGM_IMPORT_DATA=/migration/news-pr-2026-12-11.json \
+  --entrypoint wp cli eval-file /migration/import-content.php
+```
+
+Thumbnail sengaja dikosongkan agar diisi lewat Media Library setelah import.
+Post Indonesia memakai slug berakhiran `-id` dan meta `_ugm_content_language=id`.
+
 ## Setelah import
 
 Cek:
