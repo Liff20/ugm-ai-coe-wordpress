@@ -1,8 +1,8 @@
 <?php
 /**
- * Programs page: four programme cards fed by their news tags.
+ * Programs page: programme subheadings followed by their tagged news.
  *
- * Each card queries the standard post_tag whose slug is set in ugm_programs().
+ * Each block queries the standard post_tag whose slug is set in ugm_programs().
  * Add a post and give it the matching tag; it appears here automatically.
  *
  * @package UGM_AI_CoE
@@ -38,36 +38,32 @@ $programs = ugm_programs();
 					'ignore_sticky_posts' => true,
 				) );
 				?>
-				<article class="program-card" id="<?php echo esc_attr( $tag_slug ); ?>">
-					<header class="program-card-head">
-						<span class="program-card-icon"><?php echo ugm_expertise_icon( $program['icon'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
-						<div>
-							<p class="program-card-meta"><?php echo esc_html( $program['meta'] ); ?></p>
-							<h2><?php echo esc_html( $program['name'] ); ?></h2>
-						</div>
+				<section class="program-block" id="<?php echo esc_attr( $tag_slug ); ?>">
+					<header class="program-block-head">
+						<p class="program-block-meta"><?php echo esc_html( $program['meta'] ); ?></p>
+						<h2><?php echo esc_html( $program['name'] ); ?></h2>
 					</header>
-					<p class="program-card-summary"><?php echo esc_html( $program['summary'] ); ?></p>
 
-					<div class="program-card-news">
-						<p class="program-card-label"><?php esc_html_e( 'Latest news', 'ugm-ai-coe' ); ?></p>
-						<?php if ( $stories->have_posts() ) : ?>
-							<ul class="program-news-list">
-								<?php while ( $stories->have_posts() ) : $stories->the_post(); ?>
-									<li>
-										<a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
+					<?php if ( $stories->have_posts() ) : ?>
+						<ul class="program-news-list">
+							<?php while ( $stories->have_posts() ) : $stories->the_post(); ?>
+								<li>
+									<a href="<?php the_permalink(); ?>">
 										<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date( 'M j, Y' ) ); ?></time>
-									</li>
-								<?php endwhile; ?>
-							</ul>
-						<?php else : ?>
-							<p class="program-empty"><?php esc_html_e( 'Stories for this programme will appear here once they are tagged.', 'ugm-ai-coe' ); ?></p>
-						<?php endif; ?>
-					</div>
+										<span class="program-news-title"><?php the_title(); ?></span>
+										<span class="program-news-arrow" aria-hidden="true">→</span>
+									</a>
+								</li>
+							<?php endwhile; ?>
+						</ul>
+					<?php else : ?>
+						<p class="program-empty"><?php esc_html_e( 'Stories for this programme will appear here once they are tagged.', 'ugm-ai-coe' ); ?></p>
+					<?php endif; ?>
 
-					<a class="program-card-link" href="<?php echo esc_url( $tag_link ); ?>">
+					<a class="program-block-link" href="<?php echo esc_url( $tag_link ); ?>">
 						<?php esc_html_e( 'All stories', 'ugm-ai-coe' ); ?> <span aria-hidden="true">→</span>
 					</a>
-				</article>
+				</section>
 				<?php wp_reset_postdata(); ?>
 			<?php endforeach; ?>
 		</div>
