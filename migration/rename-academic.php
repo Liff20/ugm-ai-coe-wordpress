@@ -1,6 +1,6 @@
 <?php
 /**
- * Rename the academics page and its menu labels to "Academic".
+ * Rename the academics page and its menu labels to "Academics".
  *
  * Run with:
  *   wp eval-file /migration/rename-academic.php
