@@ -117,7 +117,7 @@ $gallery_query = new WP_Query( array(
 		<ul class="home-program-list">
 			<?php foreach ( $programs as $program ) : ?>
 				<li>
-					<a href="<?php echo esc_url( ugm_page_url( $program['path'] ) ); ?>" class="home-program">
+					<a href="<?php echo esc_url( ugm_program_url( $program['tag'] ) ); ?>" class="home-program">
 						<span class="home-program-icon"><?php echo ugm_expertise_icon( $program['icon'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 						<span class="home-program-main">
 							<span class="home-program-meta"><?php echo esc_html( $program['meta'] ); ?></span>

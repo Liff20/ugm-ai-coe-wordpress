@@ -30,9 +30,11 @@
 			<div>
 				<h2><?php esc_html_e( 'Programs', 'ugm-ai-coe' ); ?></h2>
 				<?php ugm_footer_menu( 'footer-programs', array(
-					'All programs'     => 'programs',
-					'AI Talent Factory'=> 'programs/aitf',
-					'AI-IFL'           => 'programs/ai-ifl',
+					'All programs'      => 'programs',
+					'AI4Development'    => '#ai4d',
+					'AI Talent Factory' => '#aitf',
+					'INAITC UGM'        => '#inaitc',
+					'UGM AI – Telkom'   => '#telkom',
 				) ); ?>
 			</div>
 

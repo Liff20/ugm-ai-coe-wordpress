@@ -50,32 +50,32 @@ function ugm_focus_areas() {
 function ugm_programs() {
 	return array(
 		array(
-			'name'    => 'AI Talent Factory',
-			'meta'    => 'Komdigi × UGM · 2026',
-			'summary' => 'Intensive AI training with the Ministry of Communication and Digital Affairs: three learning paths, workshops, and a demo day.',
-			'path'    => 'programs/aitf',
-			'icon'    => 'generative-ai',
-		),
-		array(
-			'name'    => 'AI Institute for Future Life',
-			'meta'    => 'Institute for Future Life',
-			'summary' => 'Cross-faculty research and education around Wanagama Nusantara, connecting AI with forest, health, and green-economy work.',
-			'path'    => 'programs/ai-ifl',
+			'name'    => 'AI4Development',
+			'meta'    => 'AI for development',
+			'summary' => 'Research and partnerships that apply AI to development challenges across government, industry, and communities.',
+			'tag'     => 'ai4d',
 			'icon'    => 'ai4smartagriculture',
 		),
 		array(
-			'name'    => 'Tech4Disaster',
-			'meta'    => 'Applied AI for disaster response',
-			'summary' => 'A collaborative programme using data, maps, and AI to support field assessment and recovery after disasters.',
-			'path'    => 'programs/tech4disaster',
-			'icon'    => 'ai4disaster',
+			'name'    => 'Komdigi – AI Talent Factory',
+			'meta'    => 'Komdigi × UGM · 2026',
+			'summary' => 'Intensive AI training with the Ministry of Communication and Digital Affairs: learning paths, workshops, and a demo day.',
+			'tag'     => 'aitf',
+			'icon'    => 'generative-ai',
 		),
 		array(
-			'name'    => 'ElevAIte',
-			'meta'    => 'Certification and master trainer',
-			'summary' => 'AI certification and trainer development with industry partners, aimed at building a national pool of AI talent.',
-			'path'    => 'programs/elevaite',
+			'name'    => 'INAITC UGM',
+			'meta'    => 'INAITC UGM',
+			'summary' => 'News, activities, and collaborations from INAITC UGM.',
+			'tag'     => 'inaitc',
 			'icon'    => 'ai4humanity',
+		),
+		array(
+			'name'    => 'UGM AI – Telkom',
+			'meta'    => 'UGM × PT Telkom Indonesia',
+			'summary' => 'Collaboration between UGM and PT Telkom Indonesia to develop the AI Center of Excellence and the national AI ecosystem.',
+			'tag'     => 'telkom',
+			'icon'    => 'robotics',
 		),
 	);
 }

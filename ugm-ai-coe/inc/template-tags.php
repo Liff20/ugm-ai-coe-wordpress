@@ -18,6 +18,10 @@ function ugm_page_url( $path ) {
 	return home_url( '/' . $path . '/' );
 }
 
+function ugm_program_url( $tag ) {
+	return ugm_page_url( 'programs' ) . '#' . sanitize_title( $tag );
+}
+
 function ugm_news_url() {
 	$posts_page = (int) get_option( 'page_for_posts' );
 	if ( $posts_page ) {
@@ -195,7 +199,8 @@ function ugm_footer_menu( $location, $fallback = array() ) {
 	}
 	echo '<ul>';
 	foreach ( $fallback as $label => $path ) {
-		echo '<li><a href="' . esc_url( ugm_page_url( $path ) ) . '">' . esc_html( $label ) . '</a></li>';
+		$url = 0 === strpos( $path, '#' ) ? ugm_page_url( 'programs' ) . $path : ugm_page_url( $path );
+		echo '<li><a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a></li>';
 	}
 	echo '</ul>';
 }
