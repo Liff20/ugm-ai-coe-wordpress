@@ -13,7 +13,7 @@ diuji di WordPress Playground dengan PHP 8.3.
   News tanpa mengubah Settings → Reading.
 - `single.php` — artikel: kategori, tanggal, menit baca, gambar utama, tag
   SDGs/AI domain/Technology, berita terkait.
-- `page-academics.php` — template **Learning & Research**: program studi,
+- `page-academics.php` — template **Academic**: program studi,
   centres, research groups.
 - `page-research.php` — template **Research & Expertise**: 12 area keahlian.
 - `page.php` — halaman biasa (About, Contact, Programs, Regulation).
@@ -45,7 +45,7 @@ Buat halaman berikut (slug harus sama):
 |---|---|---|
 | Home | `home` | Default |
 | News | `news` | **News archive** |
-| Learning & Research | `academics` | **Learning & Research** |
+| Academic | `academics` | **Academic** |
 | Research | `research` | **Research & Expertise** |
 | About | `about` | Default |
 | Contact | `contact` | Default |

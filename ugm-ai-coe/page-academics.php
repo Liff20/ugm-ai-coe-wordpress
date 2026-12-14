@@ -1,6 +1,6 @@
 <?php
 /**
- * Template Name: Learning & Research
+ * Template Name: Academic
  *
  * @package UGM_AI_CoE
  */
@@ -15,8 +15,8 @@ $theme_uri   = get_template_directory_uri();
 ?>
 <section class="page-hero">
 	<div class="wrap">
-		<p class="kicker"><?php esc_html_e( 'Learning & Research', 'ugm-ai-coe' ); ?></p>
-		<h1><?php esc_html_e( 'Academic,', 'ugm-ai-coe' ); ?> <span class="accent"><?php esc_html_e( 'Centers & Research Group', 'ugm-ai-coe' ); ?></span></h1>
+		<p class="kicker"><?php esc_html_e( 'Study & research', 'ugm-ai-coe' ); ?></p>
+		<h1><?php esc_html_e( 'Academic', 'ugm-ai-coe' ); ?></h1>
 		<p><?php esc_html_e( 'Study programmes, AI centres, and research groups at Universitas Gadjah Mada, from artificial intelligence and computer science to robotics, geospatial AI, agriculture, and health.', 'ugm-ai-coe' ); ?></p>
 	</div>
 </section>

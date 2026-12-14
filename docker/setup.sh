@@ -51,7 +51,7 @@ ensure_page() {
 echo "Creating theme pages..."
 home_id=$(ensure_page "home" "Home" "")
 news_id=$(ensure_page "news" "News" "page-news.php")
-academics_id=$(ensure_page "academics" "Learning & Research" "page-academics.php")
+academics_id=$(ensure_page "academics" "Academic" "page-academics.php")
 research_id=$(ensure_page "research" "Research" "page-research.php")
 programs_id=$(ensure_page "programs" "Programs" "")
 regulation_id=$(ensure_page "regulation" "Regulation & Policy" "")
@@ -70,7 +70,7 @@ fi
 if [ "$(wp menu item list primary --format=count --allow-root 2>/dev/null || echo 0)" -eq 0 ]; then
   wp menu item add-post primary "$home_id" --title="Home" --allow-root >/dev/null
   wp menu item add-post primary "$news_id" --title="News" --allow-root >/dev/null
-  wp menu item add-post primary "$academics_id" --title="Learning & Research" --allow-root >/dev/null
+  wp menu item add-post primary "$academics_id" --title="Academic" --allow-root >/dev/null
   wp menu item add-post primary "$research_id" --title="Research" --allow-root >/dev/null
   wp menu item add-post primary "$programs_id" --title="Programs" --allow-root >/dev/null
   wp menu item add-post primary "$regulation_id" --title="Regulation & Policy" --allow-root >/dev/null
@@ -80,5 +80,11 @@ fi
 wp menu location assign primary primary --allow-root
 wp rewrite structure '/%postname%/' --allow-root
 wp rewrite flush --hard --allow-root
+
+# WordPress lives at the container root behind a /ugmai reverse proxy.
+# RewriteBase /ugmai/ sends Apache to a path that does not exist (HTTP 500).
+if [ -f /var/www/html/.htaccess ]; then
+  sed -i 's#/ugmai/#/#g' /var/www/html/.htaccess
+fi
 
 echo "Setup finished. Home: ${WP_URL}"

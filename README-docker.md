@@ -33,7 +33,7 @@ Yang terjadi:
 - Container `cli` menunggu WordPress siap, lalu:
   - install WordPress jika belum ada,
   - mengaktifkan theme `ugm-ai-coe`,
-  - membuat halaman Home, News, Learning & Research, Research, Programs,
+  - membuat halaman Home, News, Academic, Research, Programs,
     Regulation & Policy, About, Contact,
   - memasang template halaman yang sesuai,
   - membuat menu Primary,

@@ -95,7 +95,7 @@ function ugm_expertise_icon( $slug, $size = 22 ) {
 function ugm_fallback_nav_items() {
 	return array(
 		array( 'title' => 'News', 'url' => ugm_page_url( 'news' ) ),
-		array( 'title' => 'Learning & Research', 'url' => ugm_page_url( 'academics' ) ),
+		array( 'title' => 'Academic', 'url' => ugm_page_url( 'academics' ) ),
 		array( 'title' => 'Research', 'url' => ugm_page_url( 'research' ) ),
 		array( 'title' => 'Programs', 'url' => ugm_page_url( 'programs' ) ),
 		array( 'title' => 'Regulation & Policy', 'url' => ugm_page_url( 'regulation' ) ),

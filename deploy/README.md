@@ -109,7 +109,7 @@ Yang terjadi otomatis:
 - MariaDB dibuat
 - WordPress di port `8088`
 - theme `ugm-ai-coe` diaktifkan
-- halaman Home, News, Learning & Research, Research, Programs, Regulation,
+- halaman Home, News, Academic, Research, Programs, Regulation,
   About, Contact dibuat
 - menu Primary dibuat
 - permalink `/%postname%/`
