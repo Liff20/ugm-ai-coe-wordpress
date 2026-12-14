@@ -232,7 +232,14 @@ $gallery_query = new WP_Query( array(
 		</div>
 		<ul>
 			<?php foreach ( ugm_partner_names() as $partner ) : ?>
-				<li><?php echo esc_html( $partner ); ?></li>
+				<?php $logo = ugm_partner_logo( $partner ); ?>
+				<li class="<?php echo $logo ? 'is-logo' : 'is-text'; ?>">
+					<?php if ( $logo ) : ?>
+						<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/partners/' . $logo ); ?>" alt="<?php echo esc_attr( $partner ); ?>" loading="lazy" decoding="async" />
+					<?php else : ?>
+						<span><?php echo esc_html( $partner ); ?></span>
+					<?php endif; ?>
+				</li>
 			<?php endforeach; ?>
 		</ul>
 	</div>

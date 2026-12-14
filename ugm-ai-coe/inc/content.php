@@ -305,3 +305,25 @@ function ugm_centres() {
 function ugm_partner_names() {
 	return array_map( 'trim', explode( ',', ugm_mod( 'partners' ) ) );
 }
+
+/**
+ * Map a partner name to its logo file in assets/images/partners/.
+ * Unknown names fall back to text so the customizer stays flexible.
+ */
+function ugm_partner_logo( $name ) {
+	$key = trim( preg_replace( '/[^a-z0-9]+/', ' ', strtolower( $name ) ) );
+	$map = array(
+		'komdigi'                                 => 'komdigi.png',
+		'kementerian komunikasi dan digital'      => 'komdigi.png',
+		'kementerian komunikasi dan digital ri'   => 'komdigi.png',
+		'nvidia'                                  => 'nvidia.svg',
+		'telkom'                                  => 'telkom.png',
+		'pt telkom indonesia'                     => 'telkom.png',
+		'telkom indonesia'                        => 'telkom.png',
+		'microsoft'                               => 'microsoft.svg',
+		'google gemini'                           => 'gemini.svg',
+		'gemini'                                  => 'gemini.svg',
+		'ugm ai society'                          => 'ugm-ai-society.png',
+	);
+	return isset( $map[ $key ] ) ? $map[ $key ] : '';
+}
