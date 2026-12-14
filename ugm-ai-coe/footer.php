@@ -41,7 +41,7 @@
 				<?php ugm_footer_menu( 'footer-explore', array(
 					'News'                  => 'news',
 					'Research'              => 'research',
-					'Academic'              => 'academics',
+					'Academics'             => 'academics',
 					'Regulation & policy'   => 'regulation',
 				) ); ?>
 			</div>
