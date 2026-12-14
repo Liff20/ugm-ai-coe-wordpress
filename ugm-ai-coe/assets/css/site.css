@@ -4473,3 +4473,83 @@ html.ugm-reveal-ready .ugm-reveal.is-visible {
   animation-duration: 3s;
 }
 
+
+/* Contact page: email first, with a clear icon and a large click target. */
+.contact-hero {
+  padding-bottom: clamp(2.5rem, 2rem + 2vw, 4rem);
+}
+
+.contact-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 100%;
+  margin-top: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--ink-900);
+  text-decoration: none;
+  transition:
+    border-color 220ms var(--ease),
+    box-shadow 220ms var(--ease),
+    transform 220ms var(--ease);
+}
+
+.contact-email:hover {
+  border-color: var(--blue-100);
+  box-shadow: var(--shadow-card);
+  color: var(--ink-900);
+  transform: translateY(-2px);
+}
+
+.contact-email-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--blue-900);
+  color: var(--ugm-gold);
+}
+
+.contact-email-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.contact-email-label {
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.contact-email-address {
+  overflow-wrap: anywhere;
+  font-size: clamp(0.95rem, 0.85rem + 0.25vw, 1.1rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--blue-900);
+}
+
+.contact-email-arrow {
+  color: var(--ugm-blue);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+@media (max-width: 420px) {
+  .contact-email {
+    width: 100%;
+  }
+
+  .contact-email-arrow {
+    margin-left: auto;
+  }
+}
