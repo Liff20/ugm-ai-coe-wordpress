@@ -233,12 +233,13 @@ $gallery_query = new WP_Query( array(
 		<ul>
 			<?php foreach ( ugm_partner_names() as $partner ) : ?>
 				<?php $logo = ugm_partner_logo( $partner ); ?>
-				<li class="<?php echo $logo ? 'is-logo' : 'is-text'; ?>">
+				<li class="partner-item<?php echo $logo ? '' : ' no-logo'; ?>">
 					<?php if ( $logo ) : ?>
-						<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/partners/' . $logo ); ?>" alt="<?php echo esc_attr( $partner ); ?>" loading="lazy" decoding="async" />
-					<?php else : ?>
-						<span><?php echo esc_html( $partner ); ?></span>
+						<span class="partner-logo-box">
+							<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/partners/' . $logo ); ?>" alt="<?php echo esc_attr( $partner ); ?>" loading="lazy" decoding="async" />
+						</span>
 					<?php endif; ?>
+					<span class="partner-name"><?php echo esc_html( $partner ); ?></span>
 				</li>
 			<?php endforeach; ?>
 		</ul>
