@@ -10,6 +10,6 @@ Used on the homepage partner list.
 - `ugm-ai-society.png` — UGM AI Center of Excellence lockup, from ai.ugm.ac.id media library; there is no separate public UGM AI Society logo.
 - `positive-technologies.png` — Positive Technologies logo (Russia), from ai.ugm.ac.id media library ("Our Partners").
 - `indosat.png` — Indosat Ooredoo Hutchison logo, from ai.ugm.ac.id media library.
-- `indomobil.png` — Indomobil Group logo, from ai.ugm.ac.id media library.
+- `indomobil.png` — Indomobil Group emblem cropped from the ai.ugm.ac.id partner logo to avoid the double frame inside the square box.
 - `mit.png` — MIT logo, from ai.ugm.ac.id media library.
 - `qatar.png` — State of Qatar logo, from ai.ugm.ac.id media library.

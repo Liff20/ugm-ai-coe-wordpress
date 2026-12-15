@@ -2794,6 +2794,11 @@ h3 {
   color: var(--ink-900);
 }
 
+.home-partners li.partner-item:last-child {
+  grid-column: 1 / -1;
+  justify-content: center;
+}
+
 @media (max-width: 560px) {
   .home-partners li.partner-item {
     min-height: 96px;

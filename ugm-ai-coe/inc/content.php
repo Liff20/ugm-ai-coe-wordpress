@@ -303,7 +303,17 @@ function ugm_centres() {
 }
 
 function ugm_partner_names() {
-	return array_map( 'trim', explode( ',', ugm_mod( 'partners' ) ) );
+	$names = array_map( 'trim', explode( ',', ugm_mod( 'partners' ) ) );
+	$last  = array();
+	$rest  = array();
+	foreach ( $names as $name ) {
+		if ( 'ugm ai society' === strtolower( $name ) ) {
+			$last[] = $name;
+		} else {
+			$rest[] = $name;
+		}
+	}
+	return array_merge( $rest, $last );
 }
 
 /**
