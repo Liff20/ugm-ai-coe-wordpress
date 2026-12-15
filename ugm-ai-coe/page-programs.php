@@ -49,8 +49,17 @@ $programs = ugm_programs();
 							<?php while ( $stories->have_posts() ) : $stories->the_post(); ?>
 								<li>
 									<a href="<?php the_permalink(); ?>">
-										<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date( 'M j, Y' ) ); ?></time>
-										<span class="program-news-title"><?php the_title(); ?></span>
+										<span class="program-news-thumb<?php echo has_post_thumbnail() ? '' : ' is-fallback'; ?>">
+											<?php if ( has_post_thumbnail() ) : ?>
+												<?php the_post_thumbnail( 'ugm-news-card', array( 'loading' => 'lazy', 'decoding' => 'async' ) ); ?>
+											<?php else : ?>
+												UGM AI
+											<?php endif; ?>
+										</span>
+										<span class="program-news-body">
+											<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date( 'M j, Y' ) ); ?></time>
+											<span class="program-news-title"><?php the_title(); ?></span>
+										</span>
 										<span class="program-news-arrow" aria-hidden="true">→</span>
 									</a>
 								</li>
