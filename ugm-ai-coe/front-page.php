@@ -235,8 +235,12 @@ $gallery_query = new WP_Query( array(
 				<?php $logo = ugm_partner_logo( $partner ); ?>
 				<li class="partner-item<?php echo $logo ? '' : ' no-logo'; ?>">
 					<?php if ( $logo ) : ?>
+						<?php
+						$logo_file = get_template_directory() . '/assets/images/partners/' . $logo;
+						$logo_ver  = file_exists( $logo_file ) ? filemtime( $logo_file ) : UGM_THEME_VERSION;
+						?>
 						<span class="partner-logo-box">
-							<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/partners/' . $logo ); ?>" alt="<?php echo esc_attr( $partner ); ?>" loading="lazy" decoding="async" />
+							<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/partners/' . $logo . '?v=' . $logo_ver ); ?>" alt="<?php echo esc_attr( $partner ); ?>" loading="lazy" decoding="async" />
 						</span>
 					<?php endif; ?>
 					<span class="partner-name"><?php echo esc_html( $partner ); ?></span>
