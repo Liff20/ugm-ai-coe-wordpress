@@ -324,6 +324,17 @@ function ugm_partner_logo( $name ) {
 		'google gemini'                           => 'gemini.svg',
 		'gemini'                                  => 'gemini.svg',
 		'ugm ai society'                          => 'ugm-ai-society.png',
+		'positive technologies'                   => 'positive-technologies.png',
+		'positive technology'                     => 'positive-technologies.png',
+		'positive technology rusia'               => 'positive-technologies.png',
+		'indosat ooredoo hutchison'               => 'indosat.png',
+		'indosat'                                 => 'indosat.png',
+		'indomobil'                               => 'indomobil.png',
+		'indomobil group'                         => 'indomobil.png',
+		'mit'                                     => 'mit.png',
+		'massachusetts institute of technology'   => 'mit.png',
+		'state of qatar'                          => 'qatar.png',
+		'qatar'                                   => 'qatar.png',
 	);
 	return isset( $map[ $key ] ) ? $map[ $key ] : '';
 }

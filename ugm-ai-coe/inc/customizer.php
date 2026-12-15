@@ -27,7 +27,7 @@ function ugm_defaults() {
 		'footer_address'   => 'UGM Central Building, 3rd Floor, West Wing, Bulaksumur, Yogyakarta 55281',
 		'footer_email'     => 'transformasidigital@ugm.ac.id',
 		'contact_url'      => '/contact/',
-		'partners'         => 'Komdigi, NVIDIA, Telkom, Microsoft, Google Gemini, UGM AI Society',
+		'partners'         => 'Komdigi, NVIDIA, Telkom, Microsoft, Google Gemini, UGM AI Society, Positive Technologies, Indosat Ooredoo Hutchison, Indomobil, MIT, State of Qatar',
 	);
 }
 
