@@ -6,7 +6,7 @@
  * @package UGM_AI_CoE
  */
 
-$required = array( 'Positive Technologies', 'Indosat Ooredoo Hutchison', 'Indomobil', 'MIT', 'State of Qatar' );
+$required = array( 'Positive Technologies', 'Indosat Ooredoo Hutchison', 'Indomobil', 'MIT', 'State of Qatar', 'AI4Development', 'NTU Singapore', 'SIT Singapore' );
 $base     = array( 'Komdigi', 'NVIDIA', 'Telkom', 'Microsoft', 'Google Gemini', 'UGM AI Society' );
 
 $current = get_theme_mod( 'partners' );

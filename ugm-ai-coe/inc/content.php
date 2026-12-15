@@ -345,6 +345,14 @@ function ugm_partner_logo( $name ) {
 		'massachusetts institute of technology'   => 'mit.png',
 		'state of qatar'                          => 'qatar.png',
 		'qatar'                                   => 'qatar.png',
+		'ai4development'                          => 'ai4d.png',
+		'ai4d'                                    => 'ai4d.png',
+		'ntu singapore'                           => 'ntu.png',
+		'ntu'                                     => 'ntu.png',
+		'nanyang technological university'        => 'ntu.png',
+		'sit singapore'                           => 'sit.png',
+		'sit'                                     => 'sit.png',
+		'singapore institute of technology'       => 'sit.png',
 	);
 	return isset( $map[ $key ] ) ? $map[ $key ] : '';
 }

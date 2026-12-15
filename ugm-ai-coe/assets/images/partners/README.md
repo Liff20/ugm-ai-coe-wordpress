@@ -13,3 +13,6 @@ Used on the homepage partner list.
 - `indomobil.png` — Indomobil Group emblem cropped from the ai.ugm.ac.id partner logo, with transparent padding so the rings are not clipped inside the square box.
 - `mit.png` — MIT logo, from ai.ugm.ac.id media library.
 - `qatar.png` — State of Qatar logo, from ai.ugm.ac.id media library.
+- `ai4d.png` — Artificial Intelligence for Development (AI4D) logo supplied by the user.
+- `ntu.png` — Nanyang Technological University, Singapore logo, from ntu.edu.sg (`ResourcePackages/NTU/assets/images/NTU_Logo.png`).
+- `sit.png` — Singapore Institute of Technology logo, Wikimedia Commons (`Singapore_Institute_of_Technology_logo.jpg`).
