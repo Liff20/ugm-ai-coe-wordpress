@@ -57,6 +57,7 @@ programs_id=$(ensure_page "programs" "Programs" "page-programs.php")
 regulation_id=$(ensure_page "regulation" "Regulation & Policy" "")
 about_id=$(ensure_page "about" "About" "")
 contact_id=$(ensure_page "contact" "Contact" "")
+board_id=$(ensure_page "board-working-committee" "Board & Committee" "page-board-working-committee.php")
 
 wp option update show_on_front page --allow-root
 wp option update page_on_front "$home_id" --allow-root
