@@ -72,6 +72,7 @@ $members = array(
 	array( 'name' => 'dr. M. Lutfan Lazuardi', 'cred' => 'M.Kes., Ph.D.' ),
 	array( 'name' => 'Rifki Afina Putri', 'cred' => 'S.T., M.S., Ph.D.' ),
 	array( 'name' => 'Dr. Mardhani Riasetiawan', 'cred' => 'SE Ak, MT' ),
+	array( 'name' => 'Rizqiani Amalia Kusumasari', 'cred' => 'S.Si., M.Sc.' ),
 );
 
 $support = array(
