@@ -2879,14 +2879,14 @@ h3 {
 }
 
 .home-cta .btn-outline {
-  background: transparent;
-  border-color: rgb(255 255 255 / 0.34);
-  color: var(--ugm-white);
+  background: var(--ugm-white);
+  border-color: var(--ugm-white);
+  color: var(--blue-900);
 }
 
 .home-cta .btn-outline:hover {
-  background: var(--ugm-white);
-  border-color: var(--ugm-white);
+  background: var(--ugm-gold);
+  border-color: var(--ugm-gold);
   color: var(--blue-900);
 }
 
