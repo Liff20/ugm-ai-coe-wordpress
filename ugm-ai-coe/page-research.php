@@ -21,6 +21,8 @@ get_header();
 
 <?php get_template_part( 'template-parts/expertise-explorer' ); ?>
 
+<?php get_template_part( 'template-parts/expertise-news' ); ?>
+
 <section class="expertise-cta" aria-labelledby="expertise-cta-title">
 	<div class="wrap expertise-cta-inner">
 		<div>

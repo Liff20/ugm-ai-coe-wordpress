@@ -363,7 +363,7 @@
 
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var sections = document.querySelectorAll(
-    ".home-section, .home-news, .home-cta-wrap, .education-section, .centers-section, .about-section, .expertise-hero, .expertise-explorer, .expertise-index, .expertise-cta, .news-hero, .news-index, .article-head, .article-body, .article-tags, .article-related"
+    ".home-section, .home-news, .home-cta-wrap, .education-section, .centers-section, .about-section, .expertise-hero, .expertise-explorer, .expertise-index, .expertise-news, .expertise-cta, .news-hero, .news-index, .article-head, .article-body, .article-tags, .article-related"
   );
   if (!sections.length) return;
 
@@ -392,5 +392,39 @@
 
   sections.forEach(function (section) {
     observer.observe(section);
+  });
+})();
+
+
+(function () {
+  "use strict";
+
+  var root = document.querySelector(".expertise-news");
+  if (!root) return;
+
+  var buttons = root.querySelectorAll("[data-expertise-news-filter]");
+  var items = root.querySelectorAll(".expertise-news-item");
+  var empty = root.querySelector("[data-expertise-news-empty]");
+
+  function applyFilter(filter) {
+    var shown = 0;
+    items.forEach(function (item) {
+      var rings = (item.getAttribute("data-rings") || "").split(" ");
+      var show = filter === "all" || rings.indexOf(filter) !== -1;
+      item.hidden = !show;
+      if (show) shown += 1;
+    });
+    buttons.forEach(function (button) {
+      var active = button.getAttribute("data-expertise-news-filter") === filter;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    if (empty) empty.hidden = shown > 0;
+  }
+
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      applyFilter(button.getAttribute("data-expertise-news-filter"));
+    });
   });
 })();

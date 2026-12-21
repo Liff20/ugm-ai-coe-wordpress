@@ -356,3 +356,80 @@ function ugm_partner_logo( $name ) {
 	);
 	return isset( $map[ $key ] ) ? $map[ $key ] : '';
 }
+
+/**
+ * Map news taxonomies to the twelve expertise areas.
+ *
+ * @return array<string, array<string, string[]>>
+ */
+function ugm_expertise_content_map() {
+	return array(
+		'machine-learning'    => array( 'technology' => array( 'machine-learning', 'deep-learning' ) ),
+		'computer-vision'     => array( 'technology' => array( 'computer-vision' ) ),
+		'data-science'        => array( 'technology' => array( 'data-science' ) ),
+		'geospatial-ai'       => array( 'technology' => array( 'geospatial-ai' ) ),
+		'generative-ai'       => array( 'technology' => array( 'generative-ai', 'natural-language-processing-nlp' ) ),
+		'robotics'            => array( 'technology' => array( 'robotics' ) ),
+		'ai4disaster'         => array( 'ai_domain' => array( 'disaster', 'climate' ), 'category' => array( 'ai4disaster' ) ),
+		'ai4health'           => array( 'ai_domain' => array( 'health' ), 'category' => array( 'ai4health' ) ),
+		'ai4smartagriculture' => array( 'ai_domain' => array( 'smart-agriculture' ), 'category' => array( 'ai4smartagriculture' ) ),
+		'ai4humanity'         => array( 'ai_domain' => array( 'humanity', 'policy-society' ), 'category' => array( 'ai4humanity' ) ),
+		'ai4energy'           => array( 'ai_domain' => array( 'energy' ) ),
+		'ai4policy-ethics-law'=> array( 'ai_domain' => array( 'policy-ethics', 'policy-society' ) ),
+	);
+}
+
+/**
+ * Expertise area slugs matched by a post's categories and tags.
+ *
+ * @param int $post_id Post ID.
+ * @return string[]
+ */
+function ugm_expertise_post_areas( $post_id ) {
+	$matched = array();
+	foreach ( ugm_expertise_content_map() as $slug => $groups ) {
+		foreach ( $groups as $taxonomy => $terms ) {
+			if ( has_term( $terms, $taxonomy, $post_id ) ) {
+				$matched[] = $slug;
+				break;
+			}
+		}
+	}
+	return array_values( array_unique( $matched ) );
+}
+
+/**
+ * WP_Query tax_query for the method or domain ring.
+ *
+ * @param string $ring  method|domain.
+ * @param int    $limit Posts per page.
+ * @return array
+ */
+function ugm_expertise_query_args( $ring, $limit = 6 ) {
+	$areas     = ugm_expertise_areas();
+	$rings     = array();
+	foreach ( $areas as $area ) {
+		$rings[ $area['slug'] ] = $area['ring'];
+	}
+	$tax_query = array( 'relation' => 'OR' );
+	foreach ( ugm_expertise_content_map() as $slug => $groups ) {
+		if ( ( $rings[ $slug ] ?? '' ) !== $ring ) {
+			continue;
+		}
+		foreach ( $groups as $taxonomy => $terms ) {
+			$tax_query[] = array(
+				'taxonomy' => $taxonomy,
+				'field'    => 'slug',
+				'terms'    => $terms,
+			);
+		}
+	}
+	return array(
+		'post_type'           => 'post',
+		'post_status'         => 'publish',
+		'posts_per_page'      => $limit,
+		'ignore_sticky_posts' => true,
+		'fields'              => 'ids',
+		'tax_query'           => $tax_query,
+	);
+}
