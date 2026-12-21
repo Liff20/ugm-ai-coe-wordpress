@@ -261,6 +261,7 @@ $gallery_query = new WP_Query( array(
 			</div>
 			<div class="home-cta-actions">
 				<a href="<?php echo esc_url( ugm_contact_url() ); ?>" class="btn btn-primary"><?php esc_html_e( 'Start a collaboration', 'ugm-ai-coe' ); ?> <span aria-hidden="true">→</span></a>
+				<a href="https://research.ugm.ac.id" class="btn btn-outline" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Our Research Platform', 'ugm-ai-coe' ); ?> <span aria-hidden="true">↗</span></a>
 				<a href="<?php echo esc_url( ugm_page_url( 'about' ) ); ?>" class="home-text-link"><?php esc_html_e( 'About the centre', 'ugm-ai-coe' ); ?> <span aria-hidden="true">↗</span></a>
 			</div>
 		</div>

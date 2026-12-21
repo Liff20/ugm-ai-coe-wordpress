@@ -2878,6 +2878,18 @@ h3 {
   gap: 12px 22px;
 }
 
+.home-cta .btn-outline {
+  background: transparent;
+  border-color: rgb(255 255 255 / 0.34);
+  color: var(--ugm-white);
+}
+
+.home-cta .btn-outline:hover {
+  background: var(--ugm-white);
+  border-color: var(--ugm-white);
+  color: var(--blue-900);
+}
+
 /* ---------- footer ---------- */
 
 .footer {
