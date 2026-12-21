@@ -60,6 +60,7 @@ $research_leads = array(
 );
 
 $members = array(
+	array( 'name' => 'Dr. Mardhani Riasetiawan', 'cred' => 'SE Ak, MT' ),
 	array( 'name' => 'Prof. Dr. Ir. Ferian Anggara', 'cred' => 'S.T., M.Eng., IPM.' ),
 	array( 'name' => 'Dr. Muhammad Prasetya Kurniawan', 'cred' => 'STP., M.Sc.' ),
 	array( 'name' => 'Moh. Adhib Ulil Absor', 'cred' => 'S.Si., M.Sc., Ph.D.' ),
@@ -71,7 +72,6 @@ $members = array(
 	array( 'name' => 'Muhammad Fakhrurrifqi', 'cred' => 'S.Kom., M.Cs.' ),
 	array( 'name' => 'dr. M. Lutfan Lazuardi', 'cred' => 'M.Kes., Ph.D.' ),
 	array( 'name' => 'Rifki Afina Putri', 'cred' => 'S.T., M.S., Ph.D.' ),
-	array( 'name' => 'Dr. Mardhani Riasetiawan', 'cred' => 'SE Ak, MT' ),
 	array( 'name' => 'Rizqiani Amalia Kusumasari', 'cred' => 'S.Si., M.Sc.' ),
 );
 
@@ -160,7 +160,7 @@ $support = array(
 				<span class="board-index" aria-hidden="true">04</span>
 				<div>
 					<p class="kicker"><?php esc_html_e( 'Research', 'ugm-ai-coe' ); ?></p>
-					<h2 id="board-research"><?php esc_html_e( 'Research Leads', 'ugm-ai-coe' ); ?></h2>
+					<h2 id="board-research"><?php esc_html_e( 'Research Flagship', 'ugm-ai-coe' ); ?></h2>
 				</div>
 			</header>
 			<div class="board-research">
