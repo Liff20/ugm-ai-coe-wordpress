@@ -48,9 +48,17 @@ function ugm_theme_assets() {
 	wp_enqueue_style( 'ugm-theme', get_stylesheet_uri(), array( 'ugm-site' ), UGM_THEME_VERSION );
 
 	wp_enqueue_script(
+		'ugm-three',
+		$uri . '/assets/js/vendor/three.min.js',
+		array(),
+		'0.149.0',
+		true
+	);
+
+	wp_enqueue_script(
 		'ugm-site',
 		$uri . '/assets/js/site.js',
-		array(),
+		array( 'ugm-three' ),
 		UGM_THEME_VERSION,
 		true
 	);
