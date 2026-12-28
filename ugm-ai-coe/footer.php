@@ -7,53 +7,15 @@
 ?>
 </main>
 <footer class="footer">
+	<canvas class="footer-orbits" data-footer-orbits aria-hidden="true"></canvas>
 	<div class="wrap">
 		<div class="footer-top">
 			<div class="footer-tugu" data-tugu-footer aria-hidden="true">
-				<span class="footer-tugu-orbit footer-tugu-orbit-1"></span>
-				<span class="footer-tugu-orbit footer-tugu-orbit-2"></span>
-				<canvas class="footer-tugu-canvas" data-tugu-canvas></canvas>
-				<svg class="footer-tugu-fallback" viewBox="0 0 240 340" role="presentation" focusable="false">
-					<defs>
-						<linearGradient id="tugu-body" x1="0" y1="0" x2="1" y2="1">
-							<stop offset="0" stop-color="#EAF3FF"></stop>
-							<stop offset="0.65" stop-color="#9CC9E8"></stop>
-							<stop offset="1" stop-color="#287BFF"></stop>
-						</linearGradient>
-						<linearGradient id="tugu-gold" x1="0" y1="0" x2="1" y2="1">
-							<stop offset="0" stop-color="#F6D77A"></stop>
-							<stop offset="1" stop-color="#E6B325"></stop>
-						</linearGradient>
-						<radialGradient id="tugu-glow" cx="50%" cy="50%" r="50%">
-							<stop offset="0" stop-color="#43D9FF" stop-opacity="0.55"></stop>
-							<stop offset="1" stop-color="#43D9FF" stop-opacity="0"></stop>
-						</radialGradient>
-					</defs>
-					<ellipse cx="120" cy="322" rx="104" ry="20" fill="url(#tugu-glow)"></ellipse>
-					<g fill="none" stroke="#43D9FF" stroke-opacity="0.35">
-						<ellipse cx="120" cy="322" rx="78" ry="13"></ellipse>
-						<ellipse cx="120" cy="322" rx="100" ry="18" stroke-opacity="0.2"></ellipse>
-					</g>
-					<g fill="url(#tugu-body)" stroke="#EAF3FF" stroke-opacity="0.65" stroke-width="1">
-						<rect x="52" y="308" width="136" height="12" rx="2"></rect>
-						<rect x="66" y="292" width="108" height="18" rx="2"></rect>
-						<rect x="86" y="270" width="68" height="24" rx="2"></rect>
-						<path d="M84 270 L101 154 L139 154 L156 270 Z" fill-opacity="0.92"></path>
-						<rect x="94" y="145" width="52" height="11" rx="2"></rect>
-						<rect x="98" y="132" width="10" height="15"></rect>
-						<rect x="115" y="132" width="10" height="15"></rect>
-						<rect x="132" y="132" width="10" height="15"></rect>
-						<path d="M90 124 L120 94 L150 124 Z" fill-opacity="0.9"></path>
-					</g>
-					<g fill="url(#tugu-gold)" stroke="#F6D77A" stroke-width="1">
-						<rect x="84" y="268" width="72" height="6" rx="2"></rect>
-						<rect x="96" y="151" width="48" height="5" rx="2"></rect>
-						<rect x="108" y="77" width="24" height="4" rx="1"></rect>
-						<path d="M112 94 L120 78 L128 94 Z"></path>
-						<rect x="117" y="52" width="6" height="26" rx="2"></rect>
-						<circle cx="120" cy="48" r="5"></circle>
-					</g>
-				</svg>
+				<?php
+				$tugu_file = get_template_directory() . '/assets/images/footer-tugu.png';
+				$tugu_ver  = file_exists( $tugu_file ) ? filemtime( $tugu_file ) : UGM_THEME_VERSION;
+				?>
+				<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/footer-tugu.png?v=' . $tugu_ver ); ?>" alt="" loading="lazy" decoding="async" />
 			</div>
 
 			<div class="footer-brand-block">
