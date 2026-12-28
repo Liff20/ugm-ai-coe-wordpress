@@ -429,19 +429,20 @@
   });
 })();
 
-/* Digital Tugu footer: dotted orbital rings behind the footer content. */
+/* Digital Tugu footer: particle Tugu + animated dotted orbital rings. */
 (function () {
   "use strict";
 
   var canvas = document.querySelector("[data-footer-orbits]");
-  if (!canvas) return;
-
-  var footer = canvas.closest(".footer");
+  var footer = canvas ? canvas.closest(".footer") : null;
   var tugu = footer ? footer.querySelector("[data-tugu-footer]") : null;
-  if (!footer || !tugu) return;
+  if (!canvas || !footer || !tugu) return;
 
   var ctx = canvas.getContext("2d");
   if (!ctx) return;
+
+  var source = tugu.getAttribute("data-tugu-src");
+  if (!source) return;
 
   var reduceMotion =
     window.matchMedia &&
@@ -452,37 +453,42 @@
   var H = 0;
   var CX = 0;
   var CY = 0;
+  var FIT = 1;
+  var DRAW_X = 0;
+  var DRAW_Y = 0;
   var rings = [];
+  var particles = [];
   var TAU = Math.PI * 2;
   var raf = null;
   var visible = true;
+  var image = new Image();
 
   function buildRings() {
     rings = [];
-    var base = Math.max(105, Math.min(150, tugu.getBoundingClientRect().width * 0.48));
-    var maxR = Math.max(W - CX + 80, CX + 80);
-    var total = 10;
+    var base = Math.max(84, Math.min(128, tugu.getBoundingClientRect().width * 0.5));
+    var maxR = Math.max(W - CX + 70, CX + 70);
+    var total = 11;
 
     for (var i = 0; i < total; i += 1) {
       var t = i / (total - 1);
       var rx = base + (maxR - base) * Math.pow(t, 0.9);
-      var ry = Math.max(18, rx * 0.175);
-      var isGold = i === 2 || i === 5;
+      var ry = Math.max(15, rx * 0.17);
+      var isGold = i === 2 || i === 6;
       var palette = isGold
         ? "230, 179, 37"
         : i % 3 === 0
           ? "67, 217, 255"
           : "40, 123, 255";
       var circumference = Math.PI * (3 * (rx + ry) - Math.sqrt((3 * rx + ry) * (rx + 3 * ry)));
-      var dots = Math.max(56, Math.min(310, Math.round(circumference / 12)));
+      var dots = Math.max(44, Math.min(250, Math.round(circumference / 15)));
       rings.push({
         rx: rx,
         ry: ry,
         color: palette,
-        alpha: isGold ? 0.82 : 0.72 - t * 0.2,
-        size: isGold ? 1.9 : 1.5,
+        alpha: isGold ? 0.72 : 0.62 - t * 0.22,
+        size: isGold ? 1.7 : 1.3,
         dots: dots,
-        speed: (i % 2 === 0 ? 1 : -1) * (0.025 + i * 0.0028)
+        speed: (i % 2 === 0 ? 1 : -1) * (0.022 + i * 0.0024)
       });
     }
   }
@@ -499,14 +505,25 @@
     canvas.style.height = H + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    CX = trect.left - rect.left + trect.width * 0.5;
-    CY = trect.top - rect.top + trect.height * 0.84;
+    var iw = image.naturalWidth || 255;
+    var ih = image.naturalHeight || 548;
+    FIT = Math.min(trect.width / iw, trect.height / ih);
+    DRAW_X = trect.left - rect.left + (trect.width - iw * FIT) / 2;
+    DRAW_Y = trect.top - rect.top + (trect.height - ih * FIT);
+
+    CX = trect.left - rect.left + trect.width * 0.52;
+    CY = trect.top - rect.top + trect.height * 0.88;
+
     buildRings();
-    draw(performance.now() / 1000);
+    if (reduceMotion) draw(0);
+    else wake();
   }
 
   function draw(time) {
     ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = "lighter";
+
+    // Dotted orbital rings.
     for (var r = 0; r < rings.length; r += 1) {
       var ring = rings[r];
       var offset = time * ring.speed;
@@ -514,18 +531,33 @@
         var angle = offset + (i / ring.dots) * TAU;
         var x = CX + Math.cos(angle) * ring.rx;
         var y = CY + Math.sin(angle) * ring.ry;
-        if (x < -12 || x > W + 12 || y < -12 || y > H + 12) continue;
-
-        var twinkle = 0.62 + 0.38 * Math.sin(i * 1.7 + time * 0.85 + r);
-        var size = ring.size * (i % 9 === 0 ? 1.5 : 0.8);
+        if (x < -10 || x > W + 10 || y < -10 || y > H + 10) continue;
+        var twinkle = 0.64 + 0.36 * Math.sin(i * 1.7 + time * 0.9 + r);
+        var dotSize = ring.size * (i % 9 === 0 ? 1.45 : 0.8);
         ctx.globalAlpha = Math.max(0, Math.min(1, ring.alpha * twinkle));
         ctx.fillStyle = "rgb(" + ring.color + ")";
         ctx.beginPath();
-        ctx.arc(x, y, size, 0, TAU);
+        ctx.arc(x, y, dotSize, 0, TAU);
         ctx.fill();
       }
     }
+
+    // Particle Tugu sampled from the detailed monument artwork.
+    var floatY = Math.sin(time * 0.62) * 1.8;
+    var mobile = window.innerWidth < 760;
+    var pointSize = mobile ? 1.15 : 1.45;
+    for (var p = 0; p < particles.length; p += 1) {
+      var pt = particles[p];
+      var px = DRAW_X + pt.x * FIT;
+      var py = DRAW_Y + pt.y * FIT + floatY + Math.sin(time * 0.85 + pt.phase * 6.2831) * 0.75;
+      var shimmer = 0.7 + 0.3 * Math.sin(time * 1.25 + pt.phase * 18.0);
+      ctx.globalAlpha = Math.max(0.12, Math.min(1, (pt.a / 255) * 1.05 * shimmer));
+      ctx.fillStyle = "rgb(" + pt.r + "," + pt.g + "," + pt.b + ")";
+      ctx.fillRect(px, py, pointSize, pointSize);
+    }
+
     ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "source-over";
   }
 
   function frame() {
@@ -540,13 +572,75 @@
     raf = window.requestAnimationFrame(frame);
   }
 
-  resize();
+  function prepareParticles() {
+    var off = document.createElement("canvas");
+    off.width = image.naturalWidth || 255;
+    off.height = image.naturalHeight || 548;
+    var offctx = off.getContext("2d", { willReadFrequently: true });
+    if (!offctx) return;
+    offctx.drawImage(image, 0, 0, off.width, off.height);
 
-  if (reduceMotion) {
-    return;
+    var data;
+    try {
+      data = offctx.getImageData(0, 0, off.width, off.height).data;
+    } catch (error) {
+      return;
+    }
+
+    var mobile = window.innerWidth < 760;
+    var step = mobile ? 2 : 1;
+    var candidates = [];
+    for (var y = 0; y < off.height; y += step) {
+      for (var x = 0; x < off.width; x += step) {
+        var index = (y * off.width + x) * 4;
+        var r = data[index];
+        var g = data[index + 1];
+        var b = data[index + 2];
+        var a = data[index + 3];
+        if (a > 32 && (r + g + b) > 125) {
+          candidates.push({ x: x, y: y, r: r, g: g, b: b, a: a, phase: Math.random() });
+        }
+      }
+    }
+
+    var max = mobile ? 3400 : window.innerWidth < 1100 ? 6400 : 9500;
+    if (candidates.length > max) {
+      var stride = candidates.length / max;
+      var picked = [];
+      for (var i = 0; i < max; i += 1) {
+        picked.push(candidates[Math.floor(i * stride)]);
+      }
+      candidates = picked;
+    }
+    particles = candidates;
+
+    if (!particles.length) return;
+
+    tugu.classList.add("is-animated");
+    resize();
   }
 
-  if ("IntersectionObserver" in window) {
+  image.addEventListener("load", prepareParticles);
+  image.addEventListener("error", function () {
+    tugu.classList.remove("is-animated");
+  });
+  image.src = source;
+  if (image.complete && image.naturalWidth) {
+    prepareParticles();
+  }
+
+  if ("ResizeObserver" in window) {
+    var ro = new ResizeObserver(function () {
+      if (particles.length) resize();
+    });
+    ro.observe(footer);
+  } else {
+    window.addEventListener("resize", function () {
+      if (particles.length) resize();
+    });
+  }
+
+  if (!reduceMotion && "IntersectionObserver" in window) {
     var observer = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
@@ -559,25 +653,7 @@
     observer.observe(footer);
   }
 
-  if ("ResizeObserver" in window) {
-    var ro = new ResizeObserver(function () {
-      resize();
-      wake();
-    });
-    ro.observe(footer);
-  } else {
-    window.addEventListener("resize", resize);
-  }
-
-  var image = tugu.querySelector("img");
-  if (image) {
-    if (image.complete) resize();
-    else image.addEventListener("load", resize, { once: true });
-  }
-
   document.addEventListener("visibilitychange", function () {
     if (!document.hidden) wake();
   });
-
-  wake();
 })();

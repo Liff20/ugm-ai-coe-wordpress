@@ -10,12 +10,8 @@
 	<canvas class="footer-orbits" data-footer-orbits aria-hidden="true"></canvas>
 	<div class="wrap">
 		<div class="footer-top">
-			<div class="footer-tugu" data-tugu-footer aria-hidden="true">
-				<?php
-				$tugu_file = get_template_directory() . '/assets/images/footer-tugu.png';
-				$tugu_ver  = file_exists( $tugu_file ) ? filemtime( $tugu_file ) : UGM_THEME_VERSION;
-				?>
-				<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/footer-tugu.png?v=' . $tugu_ver ); ?>" alt="" loading="lazy" decoding="async" />
+			<div class="footer-tugu" data-tugu-footer data-tugu-src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/footer-tugu.png?v=' . ( file_exists( get_template_directory() . '/assets/images/footer-tugu.png' ) ? filemtime( get_template_directory() . '/assets/images/footer-tugu.png' ) : UGM_THEME_VERSION ) ); ?>" aria-hidden="true">
+				<img class="footer-tugu-static" src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/footer-tugu.png?v=' . ( file_exists( get_template_directory() . '/assets/images/footer-tugu.png' ) ? filemtime( get_template_directory() . '/assets/images/footer-tugu.png' ) : UGM_THEME_VERSION ) ); ?>" alt="" loading="lazy" decoding="async" />
 			</div>
 
 			<div class="footer-brand-block">
