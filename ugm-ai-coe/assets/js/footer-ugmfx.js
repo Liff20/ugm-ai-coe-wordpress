@@ -140,12 +140,12 @@ function init(root){
     if(L>1e8){L=hr.width*.3;R=Ra=hr.width*.7}
     return {l:L,r:R,ra:Ra,t:T,w:hr.width,h:hh}}
   function size(){
-    var m=measure(),g=CONFIG.gap,tH=Math.min(CONFIG.tuguMax,m.h-CONFIG.base-34),tW=Math.min(tH*DATA.tugu.a,m.l-g-12);
-    var hW=Math.min(CONFIG.hallMax,(m.w-m.ra-g)/1.03,(m.h-CONFIG.base-40)*DATA.hall.a),side=tW>=74&&hW>=165;
+    var m=measure(),g=CONFIG.gap,tH=Math.min(CONFIG.tuguMax,m.h-CONFIG.base-34),tW=tH*DATA.tugu.a;
+    var hW=Math.min(CONFIG.hallMax,m.w*.17,(m.h-CONFIG.base-40)*DATA.hall.a),side=m.w>=1280;
     if(side){host.style.paddingBottom='';root.classList.remove('ugmfx-bottom');root.style.height='';
       W=root.clientWidth;H=root.clientHeight;
-      var y=CONFIG.base/H,tx0=m.l/2-g*.3,hx=m.w-hW*.53,c=function(x){return (x-W/2)/H},th=tW/DATA.tugu.a;
-      tx0=Math.max(tW/2+8,Math.min(tx0,m.l-g-tW/2));
+      var y=CONFIG.base/H,tx0=tW/2,hx=m.w-hW*.5,c=function(x){return (x-W/2)/H},th=tW/DATA.tugu.a;
+      
       lay={mode:'side',t:[c(tx0),y-.005,tW/H,th/H],h:[c(hx),y-.012,hW/H,hW/DATA.hall.a/H],
         L:[c(tx0),0,1.35*H*.64/(Math.min(500,W*.28)*CONFIG.galaxySize),1],E:[c(m.l),c(m.r),1,CONFIG.galaxyLight],D:.075,Z:y+.075};
       // gabungkan tulisan yang berdekatan dalam satu baris (maksimal 10 kelompok)
