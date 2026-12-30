@@ -7,7 +7,7 @@
 ?>
 </main>
 <footer class="footer">
-	<div class="ugmfx-stage" data-palette="arbor" aria-hidden="true"><canvas class="ugmfx-canvas"></canvas></div>
+	<div class="ugmfx-stage" data-palette="ugm" aria-hidden="true"><canvas class="ugmfx-canvas"></canvas></div>
 	<div class="wrap">
 		<div class="footer-top">
 			<div class="footer-brand-block">
