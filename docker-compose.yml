@@ -37,6 +37,7 @@ services:
     volumes:
       - wp_data:/var/www/html
       - ./ugm-ai-coe:/var/www/html/wp-content/themes/ugm-ai-coe:ro
+      - ./docker/php-uploads.ini:/usr/local/etc/php/conf.d/ugm-uploads.ini:ro
 
   proxy:
     image: nginx:alpine
