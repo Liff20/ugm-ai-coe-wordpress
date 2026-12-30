@@ -5390,3 +5390,37 @@ html.ugm-reveal-ready .ugm-reveal.is-visible {
     border-radius: 12px;
   }
 }
+
+/* ---------- animated footer (Tugu Yogyakarta + Balairung) ---------- */
+
+.footer {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.footer > .wrap {
+  position: relative;
+  z-index: 2;
+  max-width: 880px;
+}
+
+.footer .ugmfx-stage {
+  z-index: 1;
+}
+
+@media (max-width: 1180px) and (min-width: 901px) {
+  .footer > .wrap {
+    max-width: 600px;
+  }
+
+  .footer-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .footer > .wrap {
+    max-width: none;
+  }
+}

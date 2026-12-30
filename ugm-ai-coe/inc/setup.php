@@ -46,10 +46,19 @@ function ugm_theme_assets() {
 	wp_enqueue_style( 'ugm-fonts', $uri . '/assets/css/fonts.css', array( 'ugm-tokens' ), UGM_THEME_VERSION );
 	wp_enqueue_style( 'ugm-site', $uri . '/assets/css/site.css', array( 'ugm-tokens', 'ugm-fonts' ), UGM_THEME_VERSION );
 	wp_enqueue_style( 'ugm-theme', get_stylesheet_uri(), array( 'ugm-site' ), UGM_THEME_VERSION );
+	wp_enqueue_style( 'ugm-footer-fx', $uri . '/assets/css/footer-ugmfx.css', array( 'ugm-site' ), UGM_THEME_VERSION );
 
 	wp_enqueue_script(
 		'ugm-site',
 		$uri . '/assets/js/site.js',
+		array(),
+		UGM_THEME_VERSION,
+		true
+	);
+
+	wp_enqueue_script(
+		'ugm-footer-fx',
+		$uri . '/assets/js/footer-ugmfx.js',
 		array(),
 		UGM_THEME_VERSION,
 		true
