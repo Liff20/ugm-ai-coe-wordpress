@@ -5397,6 +5397,11 @@ html.ugm-reveal-ready .ugm-reveal.is-visible {
   position: relative;
   overflow: hidden;
   isolation: isolate;
+  background: linear-gradient(180deg, #004a68 0%, #003a54 20%, #012b3d 44%, #03131b 70%, #050608 100%);
+}
+
+.footer .ugmfx-stage.ugmfx-bottom {
+  background: transparent;
 }
 
 .footer > .wrap {
